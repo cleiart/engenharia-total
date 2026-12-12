@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b4e">
+<title>Engenharia Total</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<h1>ENGENHARIA <span>TOTAL</span></h1>
+<p>Seu apoio na construção civil</p>
+</header>
+
+<main>
+<section>
+<h2>Calculadora de área</h2>
+<label>Comprimento (metros)
+<input type="number" id="comprimento" step="0.01">
+</label>
+<label>Largura (metros)
+<input type="number" id="largura" step="0.01">
+</label>
+<button onclick="calcularArea()">Calcular área</button>
+<h3 id="resultado">Resultado: —</h3>
+</section>
+
+<section>
+<h2>Calculadora de volume</h2>
+<label>Comprimento (m)
+<input type="number" id="c">
+</label>
+<label>Largura (m)
+<input type="number" id="l">
+</label>
+<label>Altura (m)
+<input type="number" id="a">
+</label>
+<button onclick="calcularVolume()">Calcular volume</button>
+<h3 id="resultadoVolume">Resultado: —</h3>
+</section>
+
+<section>
+<h2>Cadastro de clientes e obras</h2>
+<input id="cliente" placeholder="Nome do cliente ou obra">
+<button onclick="salvarCliente()">Salvar cadastro</button>
+<ul id="lista"></ul>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
