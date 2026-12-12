@@ -10,12 +10,67 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
 <header>
 <h1>ENGENHARIA <span>TOTAL</span></h1>
 <p>Seu apoio na construção civil</p>
 </header>
 
 <main>
+
+<section>
+<h2>⚡ Módulo Elétrico</h2>
+<p>Ferramentas para instalações residenciais, comerciais e industriais.</p>
+
+<label>Tipo de instalação</label>
+<select id="tipoInstalacao">
+<option>Residencial</option>
+<option>Comercial</option>
+<option>Industrial</option>
+</select>
+
+<label>Tipo de circuito</label>
+<select id="tipoCircuito">
+<option value="mono">Monofásico</option>
+<option value="bi">Bifásico</option>
+<option value="tri">Trifásico</option>
+</select>
+
+<label>Tensão (V)</label>
+<select id="tensao">
+<option value="127">127 V</option>
+<option value="220">220 V</option>
+<option value="380">380 V</option>
+</select>
+
+<label>Potência (W)</label>
+<input type="number" id="potencia" placeholder="Ex.: 5500">
+
+<label>Fator de potência</label>
+<input type="number" id="fatorPotencia" value="1" step="0.01">
+
+<button onclick="calcularCorrente()">Calcular corrente</button>
+
+<h3 id="resultadoEletrico">Resultado: —</h3>
+</section>
+
+<section>
+<h2>Calculadora de consumo</h2>
+
+<label>Potência do equipamento (W)</label>
+<input type="number" id="potenciaConsumo">
+
+<label>Horas de uso por dia</label>
+<input type="number" id="horasUso" step="0.1">
+
+<label>Dias de uso por mês</label>
+<input type="number" id="diasUso" value="30">
+
+<button onclick="calcularConsumo()">Calcular consumo</button>
+
+<h3 id="resultadoConsumo">Resultado: —</h3>
+</section>
+
 <section>
 <h2>Calculadora de área</h2>
 <label>Comprimento (metros)
@@ -49,6 +104,7 @@
 <button onclick="salvarCliente()">Salvar cadastro</button>
 <ul id="lista"></ul>
 </section>
+
 </main>
 
 <script src="app.js"></script>
