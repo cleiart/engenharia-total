@@ -292,3 +292,40 @@ function consultarCabos() {
     resultado.appendChild(item);
   });
 }
+
+const isolacoesCabos = [
+  {
+    nome: "PVC 70 °C",
+    temperatura: 70,
+    aplicacao: "Instalações elétricas de baixa tensão, conforme especificação do cabo."
+  },
+  {
+    nome: "EPR 90 °C",
+    temperatura: 90,
+    aplicacao: "Instalações de baixa tensão com isolação EPR."
+  },
+  {
+    nome: "XLPE 90 °C",
+    temperatura: 90,
+    aplicacao: "Instalações de baixa tensão com isolação XLPE."
+  }
+];
+
+function consultarIsolacoes() {
+  const resultado = document.getElementById("resultadoIsolacoes");
+
+  if (!resultado) return;
+
+  resultado.innerHTML = "<h3>Tipos de isolação disponíveis</h3>";
+
+  isolacoesCabos.forEach(item => {
+    const bloco = document.createElement("p");
+
+    bloco.textContent =
+      item.nome +
+      " | Temperatura de referência: " + item.temperatura + " °C" +
+      " | Aplicação: " + item.aplicacao;
+
+    resultado.appendChild(bloco);
+  });
+}
