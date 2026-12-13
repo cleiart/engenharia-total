@@ -204,3 +204,91 @@ document.getElementById("modoDimensionamento")
   .addEventListener("change", atualizarModoDimensionamento);
 
 atualizarModoDimensionamento();
+
+const bibliotecaCabos = [
+  {material:"cobre", tipo:"flexivel", secao:1.5},
+  {material:"cobre", tipo:"flexivel", secao:2.5},
+  {material:"cobre", tipo:"flexivel", secao:4},
+  {material:"cobre", tipo:"flexivel", secao:6},
+  {material:"cobre", tipo:"flexivel", secao:10},
+  {material:"cobre", tipo:"flexivel", secao:16},
+  {material:"cobre", tipo:"flexivel", secao:25},
+  {material:"cobre", tipo:"flexivel", secao:35},
+  {material:"cobre", tipo:"flexivel", secao:50},
+  {material:"cobre", tipo:"flexivel", secao:70},
+  {material:"cobre", tipo:"flexivel", secao:95},
+  {material:"cobre", tipo:"flexivel", secao:120},
+  {material:"cobre", tipo:"flexivel", secao:150},
+  {material:"cobre", tipo:"flexivel", secao:185},
+  {material:"cobre", tipo:"flexivel", secao:240},
+
+  {material:"cobre", tipo:"rigido", secao:1.5},
+  {material:"cobre", tipo:"rigido", secao:2.5},
+  {material:"cobre", tipo:"rigido", secao:4},
+  {material:"cobre", tipo:"rigido", secao:6},
+  {material:"cobre", tipo:"rigido", secao:10},
+  {material:"cobre", tipo:"rigido", secao:16},
+  {material:"cobre", tipo:"rigido", secao:25},
+  {material:"cobre", tipo:"rigido", secao:35},
+  {material:"cobre", tipo:"rigido", secao:50},
+  {material:"cobre", tipo:"rigido", secao:70},
+  {material:"cobre", tipo:"rigido", secao:95},
+  {material:"cobre", tipo:"rigido", secao:120},
+  {material:"cobre", tipo:"rigido", secao:150},
+  {material:"cobre", tipo:"rigido", secao:185},
+  {material:"cobre", tipo:"rigido", secao:240},
+
+  {material:"aluminio", tipo:"flexivel", secao:16},
+  {material:"aluminio", tipo:"flexivel", secao:25},
+  {material:"aluminio", tipo:"flexivel", secao:35},
+  {material:"aluminio", tipo:"flexivel", secao:50},
+  {material:"aluminio", tipo:"flexivel", secao:70},
+  {material:"aluminio", tipo:"flexivel", secao:95},
+  {material:"aluminio", tipo:"flexivel", secao:120},
+  {material:"aluminio", tipo:"flexivel", secao:150},
+  {material:"aluminio", tipo:"flexivel", secao:185},
+  {material:"aluminio", tipo:"flexivel", secao:240},
+
+  {material:"aluminio", tipo:"rigido", secao:16},
+  {material:"aluminio", tipo:"rigido", secao:25},
+  {material:"aluminio", tipo:"rigido", secao:35},
+  {material:"aluminio", tipo:"rigido", secao:50},
+  {material:"aluminio", tipo:"rigido", secao:70},
+  {material:"aluminio", tipo:"rigido", secao:95},
+  {material:"aluminio", tipo:"rigido", secao:120},
+  {material:"aluminio", tipo:"rigido", secao:150},
+  {material:"aluminio", tipo:"rigido", secao:185},
+  {material:"aluminio", tipo:"rigido", secao:240}
+];
+
+function consultarCabos() {
+  const material = document.getElementById("filtroMaterialCabo").value;
+  const tipo = document.getElementById("filtroTipoCabo").value;
+  const secao = document.getElementById("filtroSecaoCabo").value;
+
+  const encontrados = bibliotecaCabos.filter(cabo => {
+    return (
+      (material === "todos" || cabo.material === material) &&
+      (tipo === "todos" || cabo.tipo === tipo) &&
+      (secao === "todos" || cabo.secao === Number(secao))
+    );
+  });
+
+  const resultado = document.getElementById("resultadoCabos");
+
+  if (encontrados.length === 0) {
+    resultado.textContent = "Nenhum cabo encontrado.";
+    return;
+  }
+
+  resultado.innerHTML = "<h3>Cabos encontrados: " + encontrados.length + "</h3>";
+
+  encontrados.forEach(cabo => {
+    const item = document.createElement("p");
+    item.textContent =
+      "Material: " + cabo.material +
+      " | Tipo: " + cabo.tipo +
+      " | Seção: " + cabo.secao + " mm²";
+    resultado.appendChild(item);
+  });
+}
