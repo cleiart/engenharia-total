@@ -141,9 +141,12 @@ const condutoresCarregados = Number(document.getElementById("condutoresCarregado
   const resultado = document.getElementById("resultadoDimensionamento");
 
   if (
-    tensao <= 0 || potencia <= 0 || fp <= 0 || fp > 1 ||
-    comprimento <= 0 || quedaMaxima <= 0
-  ) {
+  tensao <= 0 || potencia <= 0 || fp <= 0 || fp > 1 ||
+  comprimento <= 0 || quedaMaxima <= 0 ||
+  temperatura < 0 || agrupamento < 1 ||
+  !Number.isInteger(agrupamento) ||
+  (condutoresCarregados !== 2 && condutoresCarregados !== 3)
+) {
     resultado.textContent = "Preencha os dados corretamente.";
     return;
   }
