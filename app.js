@@ -495,11 +495,12 @@ function salvarDisjuntorFabricante() {
   alert("Disjuntor cadastrado com sucesso!");
 }
 
+
 function mostrarDisjuntoresFabricantes() {
   const lista = document.getElementById("listaFabricantes");
 
   const disjuntores = JSON.parse(
-    localStorage.getItem(chaveDisjuntoresFabricantes) || "[]"
+    localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
   );
 
   lista.textContent = "";
@@ -509,21 +510,50 @@ function mostrarDisjuntoresFabricantes() {
     return;
   }
 
-  disjuntores.forEach(item => {
-    const bloco = document.createElement("p");
+  disjuntores.forEach((item, indice) => {
+    const bloco = document.createElement("div");
 
-    bloco.textContent =
+    const dados = document.createElement("p");
+    dados.textContent =
       item.marca + " | " +
       item.modelo + " | " +
       item.polos + " polos | " +
       item.corrente + " A | Curva " +
       item.curva + " | " +
       item.ka + " kA | " +
-      item.tensao + " V | Referência: " +
-      item.referencia;
+      item.tensao + " V";
 
+    const botao = document.createElement("button");
+    botao.textContent = "Excluir";
+    botao.onclick = function() {
+      excluirDisjuntorFabricante(indice);
+    };
+
+    bloco.appendChild(dados);
+    bloco.appendChild(botao);
     lista.appendChild(bloco);
   });
 }
+
+function excluirDisjuntorFabricante(indice) {
+  if (!confirm("Deseja realmente excluir este disjuntor?")) {
+    return;
+  }
+
+  const disjuntores = JSON.parse(
+    localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
+  );
+
+  disjuntores.splice(indice, 1);
+
+  localStorage.setItem(
+    "engenhariaDisjuntoresFabricantes",
+    JSON.stringify(disjuntores)
+  );
+
+  mostrarDisjuntoresFabricantes();
+  alert("Disjuntor excluído com sucesso!");
+}
+
 
 mostrarDisjuntoresFabricantes();
