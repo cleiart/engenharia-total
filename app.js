@@ -352,10 +352,12 @@ polosDisjuntores.forEach(polos => {
   });
 });
 
+
 function consultarDisjuntores() {
   const polos = document.getElementById("filtroPolosDisjuntor").value;
   const corrente = document.getElementById("filtroCorrenteDisjuntor").value;
   const curva = document.getElementById("filtroCurvaDisjuntor").value;
+  const ka = document.getElementById("filtroKADisjuntor").value;
 
   const encontrados = bibliotecaDisjuntores.filter(item => {
     return (
@@ -368,7 +370,8 @@ function consultarDisjuntores() {
   const resultado = document.getElementById("resultadoDisjuntores");
 
   if (!encontrados.length) {
-    resultado.textContent = "Nenhum resultado encontrado.";
+    resultado.textContent =
+      "Nenhuma combinação cadastrada para os filtros selecionados. A capacidade em kA ainda não possui dados de fabricante cadastrados.";
     return;
   }
 
@@ -380,10 +383,19 @@ function consultarDisjuntores() {
 
     bloco.textContent =
       item.polos + " polos | " +
-      item.corrente + " A | Curva " + item.curva;
+      item.corrente + " A | Curva " + item.curva +
+      " | Capacidade de interrupção: não cadastrada";
 
     resultado.appendChild(bloco);
   });
+
+  if (ka !== "todas") {
+    const aviso = document.createElement("p");
+    aviso.textContent =
+      "Filtro de " + ka + " kA selecionado. Não há dados de fabricante para confirmar essa capacidade.";
+    resultado.appendChild(aviso);
+  }
 }
+
 console.log("Biblioteca de disjuntores carregada!");
 console.log("Total de combinações:", bibliotecaDisjuntores.length);
