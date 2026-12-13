@@ -329,3 +329,4 @@ function consultarIsolacoes() {
     resultado.appendChild(bloco);
   });
 }
+console.log("Biblioteca de isolação carregada!");
