@@ -503,8 +503,7 @@ function salvarDisjuntorFabricante() {
   alert("Disjuntor salvo com sucesso!");
 }
 
-    localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
-  );
+    
 
 let indiceEdicaoDisjuntor = -1;
 
