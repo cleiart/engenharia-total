@@ -268,6 +268,53 @@ Selecione consultar para visualizar as informações.
     Selecione os filtros para consultar.
   </div>
 </section>
+
+<section>
+  <h2>⚡ Biblioteca Técnica de Disjuntores</h2>
+  <p>Consulta de características de disjuntores.</p>
+
+  <label>Número de polos</label>
+  <select id="filtroPolosDisjuntor">
+    <option value="todos">Todos</option>
+    <option value="1">Monopolar</option>
+    <option value="2">Bipolar</option>
+    <option value="3">Tripolar</option>
+    <option value="4">Tetrapolar</option>
+  </select>
+
+  <label>Corrente nominal</label>
+  <select id="filtroCorrenteDisjuntor">
+    <option value="todos">Todas</option>
+    <option value="6">6 A</option>
+    <option value="10">10 A</option>
+    <option value="16">16 A</option>
+    <option value="20">20 A</option>
+    <option value="25">25 A</option>
+    <option value="32">32 A</option>
+    <option value="40">40 A</option>
+    <option value="50">50 A</option>
+    <option value="63">63 A</option>
+    <option value="80">80 A</option>
+    <option value="100">100 A</option>
+    <option value="125">125 A</option>
+  </select>
+
+  <label>Curva de disparo</label>
+  <select id="filtroCurvaDisjuntor">
+    <option value="todas">Todas</option>
+    <option value="B">Curva B</option>
+    <option value="C">Curva C</option>
+    <option value="D">Curva D</option>
+  </select>
+
+  <button onclick="consultarDisjuntores()">
+    Consultar disjuntores
+  </button>
+
+  <div id="resultadoDisjuntores">
+    Selecione os filtros para consultar.
+  </div>
+</section>
   
 </main>
 
