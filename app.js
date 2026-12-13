@@ -399,3 +399,85 @@ function consultarDisjuntores() {
 
 console.log("Biblioteca de disjuntores carregada!");
 console.log("Total de combinações:", bibliotecaDisjuntores.length);
+const chaveDisjuntoresFabricantes = "engenhariaDisjuntoresFabricantes";
+
+function salvarDisjuntorFabricante() {
+  const marca = document.getElementById("marcaDisjuntor").value.trim();
+  const modelo = document.getElementById("modeloDisjuntor").value.trim();
+  const polos = Number(document.getElementById("polosFabricante").value);
+  const corrente = Number(document.getElementById("correnteFabricante").value);
+  const curva = document.getElementById("curvaFabricante").value;
+  const ka = Number(document.getElementById("kaFabricante").value);
+  const tensao = Number(document.getElementById("tensaoFabricante").value);
+  const referencia = document.getElementById("referenciaFabricante").value.trim();
+
+  if (!marca || !modelo || !referencia ||
+      corrente <= 0 || ka <= 0 || tensao <= 0) {
+    alert("Preencha todos os campos com dados válidos.");
+    return;
+  }
+
+  const disjuntores = JSON.parse(
+    localStorage.getItem(chaveDisjuntoresFabricantes) || "[]"
+  );
+
+  disjuntores.push({
+    marca,
+    modelo,
+    polos,
+    corrente,
+    curva,
+    ka,
+    tensao,
+    referencia,
+    dataCadastro: new Date().toISOString()
+  });
+
+  localStorage.setItem(
+    chaveDisjuntoresFabricantes,
+    JSON.stringify(disjuntores)
+  );
+
+  document.getElementById("marcaDisjuntor").value = "";
+  document.getElementById("modeloDisjuntor").value = "";
+  document.getElementById("correnteFabricante").value = "";
+  document.getElementById("kaFabricante").value = "";
+  document.getElementById("tensaoFabricante").value = "";
+  document.getElementById("referenciaFabricante").value = "";
+
+  mostrarDisjuntoresFabricantes();
+  alert("Disjuntor cadastrado com sucesso!");
+}
+
+function mostrarDisjuntoresFabricantes() {
+  const lista = document.getElementById("listaFabricantes");
+
+  const disjuntores = JSON.parse(
+    localStorage.getItem(chaveDisjuntoresFabricantes) || "[]"
+  );
+
+  lista.textContent = "";
+
+  if (disjuntores.length === 0) {
+    lista.textContent = "Nenhum disjuntor cadastrado.";
+    return;
+  }
+
+  disjuntores.forEach(item => {
+    const bloco = document.createElement("p");
+
+    bloco.textContent =
+      item.marca + " | " +
+      item.modelo + " | " +
+      item.polos + " polos | " +
+      item.corrente + " A | Curva " +
+      item.curva + " | " +
+      item.ka + " kA | " +
+      item.tensao + " V | Referência: " +
+      item.referencia;
+
+    lista.appendChild(bloco);
+  });
+}
+
+mostrarDisjuntoresFabricantes();
