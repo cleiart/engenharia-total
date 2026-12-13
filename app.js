@@ -448,6 +448,7 @@ console.log("Total de combinações:", bibliotecaDisjuntores.length);
 const chaveDisjuntoresFabricantes = "engenhariaDisjuntoresFabricantes";
 
 function salvarDisjuntorFabricante() {
+function salvarDisjuntorFabricante() {
   const marca = document.getElementById("marcaDisjuntor").value.trim();
   const modelo = document.getElementById("modeloDisjuntor").value.trim();
   const polos = Number(document.getElementById("polosFabricante").value);
@@ -467,7 +468,7 @@ function salvarDisjuntorFabricante() {
     localStorage.getItem(chaveDisjuntoresFabricantes) || "[]"
   );
 
-  disjuntores.push({
+  const novoDisjuntor = {
     marca,
     modelo,
     polos,
@@ -477,7 +478,14 @@ function salvarDisjuntorFabricante() {
     tensao,
     referencia,
     dataCadastro: new Date().toISOString()
-  });
+  };
+
+  if (indiceEdicaoDisjuntor >= 0) {
+    disjuntores[indiceEdicaoDisjuntor] = novoDisjuntor;
+    indiceEdicaoDisjuntor = -1;
+  } else {
+    disjuntores.push(novoDisjuntor);
+  }
 
   localStorage.setItem(
     chaveDisjuntoresFabricantes,
@@ -492,9 +500,8 @@ function salvarDisjuntorFabricante() {
   document.getElementById("referenciaFabricante").value = "";
 
   mostrarDisjuntoresFabricantes();
-  alert("Disjuntor cadastrado com sucesso!");
+  alert("Disjuntor salvo com sucesso!");
 }
-
 
     localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
   );
