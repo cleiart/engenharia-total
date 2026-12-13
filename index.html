@@ -214,6 +214,51 @@ e coordenação das proteções conforme a NBR 5410.
 <ul id="lista"></ul>
 </section>
 
+<section>
+  <h2>📚 Biblioteca Técnica de Cabos</h2>
+  <p>Consulta de cabos elétricos para instalações.</p>
+
+  <label>Material do condutor</label>
+  <select id="filtroMaterialCabo">
+    <option value="todos">Todos</option>
+    <option value="cobre">Cobre</option>
+    <option value="aluminio">Alumínio</option>
+  </select>
+
+  <label>Tipo de cabo</label>
+  <select id="filtroTipoCabo">
+    <option value="todos">Todos</option>
+    <option value="flexivel">Flexível</option>
+    <option value="rigido">Rígido</option>
+  </select>
+
+  <label>Seção do cabo</label>
+  <select id="filtroSecaoCabo">
+    <option value="todos">Todas</option>
+    <option value="1.5">1,5 mm²</option>
+    <option value="2.5">2,5 mm²</option>
+    <option value="4">4 mm²</option>
+    <option value="6">6 mm²</option>
+    <option value="10">10 mm²</option>
+    <option value="16">16 mm²</option>
+    <option value="25">25 mm²</option>
+    <option value="35">35 mm²</option>
+    <option value="50">50 mm²</option>
+    <option value="70">70 mm²</option>
+    <option value="95">95 mm²</option>
+    <option value="120">120 mm²</option>
+    <option value="150">150 mm²</option>
+    <option value="185">185 mm²</option>
+    <option value="240">240 mm²</option>
+  </select>
+
+  <button onclick="consultarCabos()">Consultar cabos</button>
+
+  <div id="resultadoCabos">
+    Selecione os filtros para consultar.
+  </div>
+</section>
+  
 </main>
 
 <script src="app.js"></script>
