@@ -353,49 +353,66 @@ polosDisjuntores.forEach(polos => {
 });
 
 
+
 function consultarDisjuntores() {
   const polos = document.getElementById("filtroPolosDisjuntor").value;
   const corrente = document.getElementById("filtroCorrenteDisjuntor").value;
   const curva = document.getElementById("filtroCurvaDisjuntor").value;
   const ka = document.getElementById("filtroKADisjuntor").value;
 
-  const encontrados = bibliotecaDisjuntores.filter(item => {
-    return (
+  const genericos = bibliotecaDisjuntores
+    .filter(item =>
       (polos === "todos" || item.polos === Number(polos)) &&
       (corrente === "todos" || item.corrente === Number(corrente)) &&
       (curva === "todas" || item.curva === curva)
     );
-  });
+
+  const fabricantes = JSON.parse(
+    localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
+  );
+
+  const reais = fabricantes.filter(item =>
+    (polos === "todos" || item.polos === Number(polos)) &&
+    (corrente === "todos" || item.corrente === Number(corrente)) &&
+    (curva === "todas" || item.curva === curva) &&
+    (ka === "todas" || item.ka === Number(ka))
+  );
 
   const resultado = document.getElementById("resultadoDisjuntores");
+  resultado.textContent = "";
 
-  if (!encontrados.length) {
-    resultado.textContent =
-      "Nenhuma combinação cadastrada para os filtros selecionados. A capacidade em kA ainda não possui dados de fabricante cadastrados.";
-    return;
-  }
+  const titulo = document.createElement("h3");
+  titulo.textContent =
+    "Combinações genéricas: " + genericos.length +
+    " | Fabricantes: " + reais.length;
+  resultado.appendChild(titulo);
 
-  resultado.innerHTML =
-    "<h3>Combinações cadastradas: " + encontrados.length + "</h3>";
-
-  encontrados.forEach(item => {
+  genericos.forEach(item => {
     const bloco = document.createElement("p");
-
     bloco.textContent =
-      item.polos + " polos | " +
+      "GENÉRICO | " + item.polos + " polos | " +
       item.corrente + " A | Curva " + item.curva +
-      " | Capacidade de interrupção: não cadastrada";
-
+      " | kA não cadastrado";
     resultado.appendChild(bloco);
   });
 
-  if (ka !== "todas") {
-    const aviso = document.createElement("p");
-    aviso.textContent =
-      "Filtro de " + ka + " kA selecionado. Não há dados de fabricante para confirmar essa capacidade.";
-    resultado.appendChild(aviso);
+  reais.forEach(item => {
+    const bloco = document.createElement("p");
+    bloco.textContent =
+      "FABRICANTE | " + item.marca + " | " +
+      item.modelo + " | " + item.polos + " polos | " +
+      item.corrente + " A | Curva " + item.curva +
+      " | " + item.ka + " kA | " + item.tensao + " V";
+    resultado.appendChild(bloco);
+  });
+
+  if (genericos.length === 0 && reais.length === 0) {
+    resultado.appendChild(document.createTextNode(
+      "Nenhum resultado encontrado para os filtros selecionados."
+    ));
   }
 }
+
 function consultarDisjuntoresFabricantes() {
   const lista = JSON.parse(
     localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
