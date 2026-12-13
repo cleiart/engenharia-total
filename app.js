@@ -133,7 +133,11 @@ function calcularDimensionamento() {
   const material = document.getElementById("materialCondutor").value;
   const quedaMaxima = Number(document.getElementById("quedaMaxima").value);
   const modo = document.getElementById("modoDimensionamento").value;
-
+const isolacao = document.getElementById("isolacaoCondutor").value;
+const metodo = document.getElementById("metodoInstalacao").value;
+const temperatura = Number(document.getElementById("temperaturaAmbiente").value);
+const agrupamento = Number(document.getElementById("agrupamentoCircuitos").value);
+const condutoresCarregados = Number(document.getElementById("condutoresCarregados").value);
   const resultado = document.getElementById("resultadoDimensionamento");
 
   if (
