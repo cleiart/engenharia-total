@@ -327,6 +327,52 @@ Selecione consultar para visualizar as informações.
   </div>
 </section>
   
+<section>
+  <h2>🏭 Cadastro de Fabricantes</h2>
+  <p>Cadastre disjuntores com dados técnicos do fabricante.</p>
+
+  <label>Fabricante / Marca</label>
+  <input type="text" id="marcaDisjuntor" placeholder="Ex.: Schneider, Siemens, WEG">
+
+  <label>Modelo</label>
+  <input type="text" id="modeloDisjuntor" placeholder="Modelo do disjuntor">
+
+  <label>Número de polos</label>
+  <select id="polosFabricante">
+    <option value="1">Monopolar</option>
+    <option value="2">Bipolar</option>
+    <option value="3">Tripolar</option>
+    <option value="4">Tetrapolar</option>
+  </select>
+
+  <label>Corrente nominal (A)</label>
+  <input type="number" id="correnteFabricante" placeholder="Ex.: 25">
+
+  <label>Curva</label>
+  <select id="curvaFabricante">
+    <option value="B">B</option>
+    <option value="C">C</option>
+    <option value="D">D</option>
+  </select>
+
+  <label>Capacidade de interrupção (kA)</label>
+  <input type="number" id="kaFabricante" step="0.1" placeholder="Ex.: 6">
+
+  <label>Tensão nominal (V)</label>
+  <input type="number" id="tensaoFabricante" placeholder="Ex.: 230">
+
+  <label>Referência da ficha técnica</label>
+  <input type="text" id="referenciaFabricante" placeholder="Código ou link da documentação">
+
+  <button onclick="salvarDisjuntorFabricante()">
+    Salvar disjuntor
+  </button>
+
+  <div id="listaFabricantes">
+    Nenhum disjuntor cadastrado.
+  </div>
+                             </section>
+  
 </main>
 
 <script src="app.js"></script>
