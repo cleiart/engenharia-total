@@ -161,7 +161,56 @@ const condutoresCarregados = Number(document.getElementById("condutoresCarregado
 
   const resistividade = material === "cobre" ? 0.0175 : 0.0282;
   const fatorFase = fase === "tri" ? Math.sqrt(3) : 2;
+function obterFatorTemperatura(temperatura, isolacao, metodo) {
+  const tabelaAr = {
+    10: [1.22, 1.15],
+    15: [1.17, 1.12],
+    20: [1.12, 1.08],
+    25: [1.06, 1.04],
+    30: [1.00, 1.00],
+    35: [0.94, 0.96],
+    40: [0.87, 0.91],
+    45: [0.79, 0.87],
+    50: [0.71, 0.82],
+    55: [0.61, 0.76],
+    60: [0.50, 0.71],
+    65: [null, 0.65],
+    70: [null, 0.58],
+    75: [null, 0.50],
+    80: [null, 0.41]
+  };
 
+  const tabelaSolo = {
+    10: [1.10, 1.07],
+    15: [1.05, 1.04],
+    20: [1.00, 1.00],
+    25: [0.95, 0.96],
+    30: [0.89, 0.93],
+    35: [0.84, 0.89],
+    40: [0.77, 0.85],
+    45: [0.71, 0.80],
+    50: [0.63, 0.76],
+    55: [0.55, 0.71],
+    60: [0.45, 0.65],
+    65: [null, 0.60],
+    70: [null, 0.53],
+    75: [null, 0.46],
+    80: [null, 0.38]
+  };
+
+  const tabela = metodo === "D" ? tabelaSolo : tabelaAr;
+  const temperaturas = Object.keys(tabela).map(Number);
+
+  const temperaturaUsada = temperaturas.find(
+    t => t >= temperatura
+  );
+
+  if (temperaturaUsada === undefined) return null;
+
+  const indice = isolacao === "PVC" ? 0 : 1;
+
+  return tabela[temperaturaUsada][indice];
+    }
   const secoes = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50];
 
   function calcularQueda(secao) {
