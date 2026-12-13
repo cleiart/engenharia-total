@@ -396,7 +396,36 @@ function consultarDisjuntores() {
     resultado.appendChild(aviso);
   }
 }
+function consultarDisjuntoresFabricantes() {
+  const lista = JSON.parse(
+    localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
+  );
 
+  const resultado = document.getElementById("resultadoDisjuntores");
+
+  if (lista.length === 0) {
+    resultado.innerHTML =
+      "<p>Nenhum disjuntor de fabricante cadastrado ainda.</p>";
+    return;
+  }
+
+  resultado.innerHTML = "<h3>Disjuntores de fabricantes cadastrados</h3>";
+
+  lista.forEach(item => {
+    const bloco = document.createElement("p");
+
+    bloco.textContent =
+      item.marca + " | " +
+      item.modelo + " | " +
+      item.polos + " polos | " +
+      item.corrente + " A | Curva " +
+      item.curva + " | " +
+      item.ka + " kA | " +
+      item.tensao + " V";
+
+    resultado.appendChild(bloco);
+  });
+}
 console.log("Biblioteca de disjuntores carregada!");
 console.log("Total de combinações:", bibliotecaDisjuntores.length);
 const chaveDisjuntoresFabricantes = "engenhariaDisjuntoresFabricantes";
