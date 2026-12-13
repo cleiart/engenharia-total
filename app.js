@@ -330,3 +330,58 @@ function consultarIsolacoes() {
   });
 }
 console.log("Biblioteca de isolação carregada!");
+
+const bibliotecaDisjuntores = [];
+
+const correntesDisjuntores = [
+  6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125
+];
+
+const polosDisjuntores = [1, 2, 3, 4];
+const curvasDisjuntores = ["B", "C", "D"];
+
+polosDisjuntores.forEach(polos => {
+  correntesDisjuntores.forEach(corrente => {
+    curvasDisjuntores.forEach(curva => {
+      bibliotecaDisjuntores.push({
+        polos,
+        corrente,
+        curva
+      });
+    });
+  });
+});
+
+function consultarDisjuntores() {
+  const polos = document.getElementById("filtroPolosDisjuntor").value;
+  const corrente = document.getElementById("filtroCorrenteDisjuntor").value;
+  const curva = document.getElementById("filtroCurvaDisjuntor").value;
+
+  const encontrados = bibliotecaDisjuntores.filter(item => {
+    return (
+      (polos === "todos" || item.polos === Number(polos)) &&
+      (corrente === "todos" || item.corrente === Number(corrente)) &&
+      (curva === "todas" || item.curva === curva)
+    );
+  });
+
+  const resultado = document.getElementById("resultadoDisjuntores");
+
+  if (!encontrados.length) {
+    resultado.textContent = "Nenhum resultado encontrado.";
+    return;
+  }
+
+  resultado.innerHTML =
+    "<h3>Combinações cadastradas: " + encontrados.length + "</h3>";
+
+  encontrados.forEach(item => {
+    const bloco = document.createElement("p");
+
+    bloco.textContent =
+      item.polos + " polos | " +
+      item.corrente + " A | Curva " + item.curva;
+
+    resultado.appendChild(bloco);
+  });
+}
