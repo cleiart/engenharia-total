@@ -385,3 +385,5 @@ function consultarDisjuntores() {
     resultado.appendChild(bloco);
   });
 }
+console.log("Biblioteca de disjuntores carregada!");
+console.log("Total de combinações:", bibliotecaDisjuntores.length);
