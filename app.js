@@ -496,6 +496,11 @@ function salvarDisjuntorFabricante() {
 }
 
 
+    localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
+  );
+
+let indiceEdicaoDisjuntor = -1;
+
 function mostrarDisjuntoresFabricantes() {
   const lista = document.getElementById("listaFabricantes");
 
@@ -515,45 +520,51 @@ function mostrarDisjuntoresFabricantes() {
 
     const dados = document.createElement("p");
     dados.textContent =
-      item.marca + " | " +
-      item.modelo + " | " +
-      item.polos + " polos | " +
-      item.corrente + " A | Curva " +
-      item.curva + " | " +
-      item.ka + " kA | " +
-      item.tensao + " V";
+      item.marca + " | " + item.modelo + " | " +
+      item.polos + " polos | " + item.corrente +
+      " A | Curva " + item.curva + " | " +
+      item.ka + " kA | " + item.tensao + " V";
 
-    const botao = document.createElement("button");
-    botao.textContent = "Excluir";
-    botao.onclick = function() {
+    const editar = document.createElement("button");
+    editar.textContent = "Editar";
+    editar.onclick = function() {
+      editarDisjuntorFabricante(indice);
+    };
+
+    const excluir = document.createElement("button");
+    excluir.textContent = "Excluir";
+    excluir.onclick = function() {
       excluirDisjuntorFabricante(indice);
     };
 
     bloco.appendChild(dados);
-    bloco.appendChild(botao);
+    bloco.appendChild(editar);
+    bloco.appendChild(excluir);
     lista.appendChild(bloco);
   });
 }
 
-function excluirDisjuntorFabricante(indice) {
-  if (!confirm("Deseja realmente excluir este disjuntor?")) {
-    return;
-  }
-
+function editarDisjuntorFabricante(indice) {
   const disjuntores = JSON.parse(
     localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
   );
 
-  disjuntores.splice(indice, 1);
+  const item = disjuntores[indice];
 
-  localStorage.setItem(
-    "engenhariaDisjuntoresFabricantes",
-    JSON.stringify(disjuntores)
-  );
+  if (!item) return;
 
-  mostrarDisjuntoresFabricantes();
-  alert("Disjuntor excluído com sucesso!");
+  indiceEdicaoDisjuntor = indice;
+
+  document.getElementById("marcaDisjuntor").value = item.marca;
+  document.getElementById("modeloDisjuntor").value = item.modelo;
+  document.getElementById("polosFabricante").value = item.polos;
+  document.getElementById("correnteFabricante").value = item.corrente;
+  document.getElementById("curvaFabricante").value = item.curva;
+  document.getElementById("kaFabricante").value = item.ka;
+  document.getElementById("tensaoFabricante").value = item.tensao;
+  document.getElementById("referenciaFabricante").value = item.referencia;
+
+  alert("Altere os dados e salve para atualizar o disjuntor.");
 }
-
 
 mostrarDisjuntoresFabricantes();
