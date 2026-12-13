@@ -141,7 +141,7 @@ const agrupamento = Number(document.getElementById("agrupamentoCircuitos").value
   
 const condutoresCarregados = Number(document.getElementById("condutoresCarregados").value);
   const resultado = document.getElementById("resultadoDimensionamento");
-console.log("Disposição selecionada:", disposicaoAgrupamento);
+
   if (
   tensao <= 0 || potencia <= 0 || fp <= 0 || fp > 1 ||
   comprimento <= 0 || quedaMaxima <= 0 ||
