@@ -137,6 +137,7 @@ const isolacao = document.getElementById("isolacaoCondutor").value;
 const metodo = document.getElementById("metodoInstalacao").value;
 const temperatura = Number(document.getElementById("temperaturaAmbiente").value);
 const agrupamento = Number(document.getElementById("agrupamentoCircuitos").value);
+  const disposicaoAgrupamento = document.getElementById("disposicaoAgrupamento").value;
 const condutoresCarregados = Number(document.getElementById("condutoresCarregados").value);
   const resultado = document.getElementById("resultadoDimensionamento");
 
