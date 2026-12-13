@@ -122,6 +122,11 @@ function atualizarModoDimensionamento() {
   const campos = document.getElementById("camposManuais");
 
   campos.style.display = modo === "manual" ? "block" : "none";
+
+  const metodo = document.getElementById("metodoInstalacao").value;
+  const campoEnterrado = document.getElementById("tipoInstalacaoEnterrada");
+
+  campoEnterrado.style.display = metodo === "D" ? "block" : "none";
 }
 
 function calcularDimensionamento() {
