@@ -447,7 +447,7 @@ console.log("Biblioteca de disjuntores carregada!");
 console.log("Total de combinações:", bibliotecaDisjuntores.length);
 const chaveDisjuntoresFabricantes = "engenhariaDisjuntoresFabricantes";
 
-function salvarDisjuntorFabricante() {
+
 function salvarDisjuntorFabricante() {
   const marca = document.getElementById("marcaDisjuntor").value.trim();
   const modelo = document.getElementById("modeloDisjuntor").value.trim();
