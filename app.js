@@ -116,3 +116,91 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(console.error);
   });
 }
+
+function atualizarModoDimensionamento() {
+  const modo = document.getElementById("modoDimensionamento").value;
+  const campos = document.getElementById("camposManuais");
+
+  campos.style.display = modo === "manual" ? "block" : "none";
+}
+
+function calcularDimensionamento() {
+  const fase = document.getElementById("faseDimensionamento").value;
+  const tensao = Number(document.getElementById("tensaoDimensionamento").value);
+  const potencia = Number(document.getElementById("potenciaDimensionamento").value);
+  const fp = Number(document.getElementById("fpDimensionamento").value);
+  const comprimento = Number(document.getElementById("comprimentoCircuito").value);
+  const material = document.getElementById("materialCondutor").value;
+  const quedaMaxima = Number(document.getElementById("quedaMaxima").value);
+  const modo = document.getElementById("modoDimensionamento").value;
+
+  const resultado = document.getElementById("resultadoDimensionamento");
+
+  if (
+    tensao <= 0 || potencia <= 0 || fp <= 0 || fp > 1 ||
+    comprimento <= 0 || quedaMaxima <= 0
+  ) {
+    resultado.textContent = "Preencha os dados corretamente.";
+    return;
+  }
+
+  let corrente;
+
+  if (fase === "tri") {
+    corrente = potencia / (Math.sqrt(3) * tensao * fp);
+  } else {
+    corrente = potencia / (tensao * fp);
+  }
+
+  const resistividade = material === "cobre" ? 0.0175 : 0.0282;
+  const fatorFase = fase === "tri" ? Math.sqrt(3) : 2;
+
+  const secoes = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50];
+
+  function calcularQueda(secao) {
+    const quedaV = (fatorFase * resistividade * comprimento * corrente) / secao;
+    return {
+      volts: quedaV,
+      percentual: (quedaV / tensao) * 100
+    };
+  }
+
+  let secao;
+  let disjuntorTexto = "";
+
+  if (modo === "manual") {
+    secao = Number(document.getElementById("secaoManual").value);
+
+    const disjuntor = Number(document.getElementById("disjuntorManual").value);
+
+    disjuntorTexto = "\nDisjuntor escolhido: " + disjuntor + " A";
+
+    if (disjuntor < corrente) {
+      disjuntorTexto += "\nATENÇÃO: disjuntor abaixo da corrente calculada.";
+    }
+  } else {
+    secao = secoes.find(s => calcularQueda(s).percentual <= quedaMaxima);
+
+    if (!secao) {
+      resultado.textContent =
+        "Nenhuma seção da lista atende ao limite de queda de tensão. Será necessário avaliar uma seção maior.";
+      return;
+    }
+  }
+
+  const queda = calcularQueda(secao);
+
+  resultado.textContent =
+    "Corrente calculada: " + corrente.toFixed(2) + " A" +
+    "\nSeção avaliada: " + secao + " mm²" +
+    "\nQueda de tensão estimada: " + queda.volts.toFixed(2) + " V" +
+    "\nQueda percentual: " + queda.percentual.toFixed(2) + "%" +
+    "\nLimite informado: " + quedaMaxima + "%" +
+    disjuntorTexto +
+    "\n\nATENÇÃO: cálculo preliminar. A seção automática considera somente queda de tensão. Não confirma capacidade de corrente, proteção ou conformidade com a NBR 5410. É necessária análise técnica completa.";
+}
+
+document.getElementById("modoDimensionamento")
+  .addEventListener("change", atualizarModoDimensionamento);
+
+atualizarModoDimensionamento();
