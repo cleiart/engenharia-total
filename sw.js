@@ -1,13 +1,13 @@
 
-const CACHE = "cleiart-multiobra-v2";;
+const CACHE = "cleiart-multiobra-v3";
 
 const ARQUIVOS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
-  "./manifest.webmanifest"
-    "./icon-192.png",
+  "./manifest.webmanifest",
+  "./icon-192.png",
   "./icon-512.png"
 ];
 
