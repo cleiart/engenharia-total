@@ -277,6 +277,7 @@ if (fatorTemperatura === null) {
     "\nSeção avaliada: " + secao + " mm²" +
     "\nQueda de tensão estimada: " + queda.volts.toFixed(2) + " V" +
     "\nQueda percentual: " + queda.percentual.toFixed(2) + "%" +
+    "\nInstalação: " + descricaoInstalacao +
     "\nLimite informado: " + quedaMaxima + "%" +
     disjuntorTexto +
     "\n\nATENÇÃO: cálculo preliminar. A seção automática considera somente queda de tensão. Não confirma capacidade de corrente, proteção ou conformidade com a NBR 5410. É necessária análise técnica completa.";
