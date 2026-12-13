@@ -550,7 +550,25 @@ function mostrarDisjuntoresFabricantes() {
     lista.appendChild(bloco);
   });
 }
+function excluirDisjuntorFabricante(indice) {
+  if (!confirm("Deseja realmente excluir este disjuntor?")) {
+    return;
+  }
 
+  const disjuntores = JSON.parse(
+    localStorage.getItem(chaveDisjuntoresFabricantes) || "[]"
+  );
+
+  disjuntores.splice(indice, 1);
+
+  localStorage.setItem(
+    chaveDisjuntoresFabricantes,
+    JSON.stringify(disjuntores)
+  );
+
+  mostrarDisjuntoresFabricantes();
+  alert("Disjuntor excluído com sucesso!");
+}
 function editarDisjuntorFabricante(indice) {
   const disjuntores = JSON.parse(
     localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
