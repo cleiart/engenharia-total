@@ -243,7 +243,17 @@ function obterFatorTemperatura(temperatura, isolacao, metodo) {
       return;
     }
   }
+const fatorTemperatura = obterFatorTemperatura(
+  temperatura,
+  isolacao,
+  metodo
+);
 
+if (fatorTemperatura === null) {
+  resultado.textContent =
+    "Temperatura fora da faixa disponível para essa isolação.";
+  return;
+      }
   const queda = calcularQueda(secao);
 
   resultado.textContent =
