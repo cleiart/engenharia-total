@@ -257,6 +257,14 @@ const fatorTemperatura = obterFatorTemperatura(
   metodo
 );
 
+let descricaoInstalacao = "";
+
+if (metodo === "D") {
+  descricaoInstalacao = tipoEnterrado === "direto"
+    ? "Cabo diretamente enterrado"
+    : "Cabo em eletroduto subterrâneo";
+}
+
 if (fatorTemperatura === null) {
   resultado.textContent =
     "Temperatura fora da faixa disponível para essa isolação.";
