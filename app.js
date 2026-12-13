@@ -277,7 +277,8 @@ document.getElementById("modoDimensionamento")
   .addEventListener("change", atualizarModoDimensionamento);
 
 atualizarModoDimensionamento();
-
+document.getElementById("metodoInstalacao")
+  .addEventListener("change", atualizarModoDimensionamento);
 const bibliotecaCabos = [
   {material:"cobre", tipo:"flexivel", secao:1.5},
   {material:"cobre", tipo:"flexivel", secao:2.5},
