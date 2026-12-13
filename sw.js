@@ -1,5 +1,5 @@
 
-const CACHE = "engenharia-total-v1";
+const CACHE = "cleiart-multiobra-v2";;
 
 const ARQUIVOS = [
   "./",
