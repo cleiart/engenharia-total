@@ -72,6 +72,115 @@
 </section>
 
 <section>
+<h2>⚡ Dimensionamento de Circuitos</h2>
+
+<label>Modo de dimensionamento</label>
+<select id="modoDimensionamento">
+<option value="automatico">Automático</option>
+<option value="manual">Manual</option>
+</select>
+
+<label>Tipo de circuito</label>
+<select id="faseDimensionamento">
+<option value="mono">Monofásico</option>
+<option value="bi">Bifásico</option>
+<option value="tri">Trifásico</option>
+</select>
+
+<label>Tensão (V)</label>
+<select id="tensaoDimensionamento">
+<option value="127">127 V</option>
+<option value="220">220 V</option>
+<option value="380">380 V</option>
+</select>
+
+<label>Potência (W)</label>
+<input type="number" id="potenciaDimensionamento" placeholder="Ex.: 5500">
+
+<label>Fator de potência</label>
+<input type="number" id="fpDimensionamento" value="1" step="0.01">
+
+<label>Comprimento do circuito (metros, ida)</label>
+<input type="number" id="comprimentoCircuito" placeholder="Ex.: 20">
+
+<label>Material do condutor</label>
+<select id="materialCondutor">
+<option value="cobre">Cobre</option>
+<option value="aluminio">Alumínio</option>
+</select>
+
+<label>Tipo de isolação</label>
+<select id="isolacaoCondutor">
+<option value="PVC">PVC 70 °C</option>
+<option value="EPR">EPR/XLPE 90 °C</option>
+</select>
+
+<label>Método de instalação</label>
+<select id="metodoInstalacao">
+<option value="B1">B1 - Condutores em eletroduto</option>
+<option value="B2">B2 - Cabos em eletroduto</option>
+<option value="C">C - Cabos sobre parede</option>
+<option value="D">D - Instalação enterrada</option>
+</select>
+
+<label>Temperatura ambiente (°C)</label>
+<input type="number" id="temperaturaAmbiente" value="30">
+
+<label>Quantidade de circuitos agrupados</label>
+<input type="number" id="agrupamentoCircuitos" value="1" min="1">
+
+<label>Queda de tensão máxima desejada (%)</label>
+<input type="number" id="quedaMaxima" value="4" step="0.1">
+
+<div id="camposManuais">
+<h3>Escolhas do profissional</h3>
+
+<label>Seção do cabo (mm²)</label>
+<select id="secaoManual">
+<option value="1.5">1,5 mm²</option>
+<option value="2.5">2,5 mm²</option>
+<option value="4">4 mm²</option>
+<option value="6">6 mm²</option>
+<option value="10">10 mm²</option>
+<option value="16">16 mm²</option>
+<option value="25">25 mm²</option>
+<option value="35">35 mm²</option>
+<option value="50">50 mm²</option>
+</select>
+
+<label>Corrente nominal do disjuntor (A)</label>
+<select id="disjuntorManual">
+<option value="6">6 A</option>
+<option value="10">10 A</option>
+<option value="16">16 A</option>
+<option value="20">20 A</option>
+<option value="25">25 A</option>
+<option value="32">32 A</option>
+<option value="40">40 A</option>
+<option value="50">50 A</option>
+<option value="63">63 A</option>
+<option value="80">80 A</option>
+<option value="100">100 A</option>
+</select>
+</div>
+
+<button onclick="calcularDimensionamento()">
+Calcular dimensionamento
+</button>
+
+<h3 id="resultadoDimensionamento">
+Aguardando dados do circuito.
+</h3>
+
+<p>
+A análise automática inicial será um pré-dimensionamento.
+A escolha final exige verificar capacidade de condução,
+fatores de correção, queda de tensão, curto-circuito
+e coordenação das proteções conforme a NBR 5410.
+</p>
+  </section>
+  
+<section>
 <h2>Calculadora de área</h2>
 <label>Comprimento (metros)
 <input type="number" id="comprimento" step="0.01">
