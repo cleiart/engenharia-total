@@ -259,10 +259,20 @@ const fatorTemperatura = obterFatorTemperatura(
 
 let descricaoInstalacao = "";
 
-if (metodo === "D") {
+if (metodo === "B1") {
+  descricaoInstalacao = "Condutores isolados em eletroduto";
+} else if (metodo === "B2") {
+  descricaoInstalacao = "Cabo multipolar em eletroduto";
+} else if (metodo === "C") {
+  descricaoInstalacao = "Cabos sobre superfície";
+} else if (metodo === "D") {
   descricaoInstalacao = tipoEnterrado === "direto"
     ? "Cabo diretamente enterrado"
     : "Cabo em eletroduto subterrâneo";
+} else if (metodo === "E") {
+  descricaoInstalacao = "Cabo multipolar ao ar livre";
+} else if (metodo === "F") {
+  descricaoInstalacao = "Cabos unipolares ao ar livre";
 }
 
 if (fatorTemperatura === null) {
