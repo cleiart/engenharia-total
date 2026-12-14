@@ -1,5 +1,5 @@
 
-const CACHE = "cleiart-multiobra-v3";
+const CACHE = "cleiart-multiobra-v4";
 
 const ARQUIVOS = [
   "./",
