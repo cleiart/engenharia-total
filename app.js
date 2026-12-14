@@ -686,3 +686,15 @@ function editarDisjuntorFabricante(indice) {
 }
 
 mostrarDisjuntoresFabricantes();
+
+// BIBLIOTECA DE CAPACIDADE DE CORRENTE (Iz)
+const tabelaCapacidadeCorrente = {
+  B1: {},
+  B2: {},
+  C: {},
+  D: {},
+  E: {},
+  F: {}
+};
+
+console.log("Biblioteca de capacidade de corrente preparada!");
