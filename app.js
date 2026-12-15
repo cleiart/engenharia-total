@@ -266,9 +266,10 @@ if (metodo === "B1") {
 } else if (metodo === "C") {
   descricaoInstalacao = "Cabos sobre superfície";
 } else if (metodo === "D") {
-  descricaoInstalacao = tipoEnterrado === "direto"
-    ? "Cabo diretamente enterrado"
+  descricaoInstalacao = tipoEnterrado === "direto_protegido"
+    ? "Cabo diretamente enterrado com proteção mecânica"
     : "Cabo em eletroduto subterrâneo";
+}
 } else if (metodo === "E") {
   descricaoInstalacao = "Cabo multipolar ao ar livre";
 } else if (metodo === "F") {
