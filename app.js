@@ -892,7 +892,8 @@ const tabelaCapacidadeCorrente = {
         150: 307,
         185: 348,
         240: 407
-          }
+      }
+    }
   },
 
   aluminio: {
