@@ -746,6 +746,7 @@ const tabelaCapacidadeCorrente = {
         185: 464,
         240: 546
       },
+     
       3: {
         1.5: 20,
         2.5: 28,
@@ -762,10 +763,12 @@ const tabelaCapacidadeCorrente = {
         150: 358,
         185: 408,
         240: 481
+      }
     }
   },
 
   aluminio: {
+    
     PVC: {
       2: {
         16: 60,
