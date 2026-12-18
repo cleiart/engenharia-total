@@ -154,10 +154,13 @@ const condutoresCarregados = Number(document.getElementById("condutoresCarregado
   comprimento <= 0 || quedaMaxima <= 0 ||
   temperatura < 0 || agrupamento < 1 ||
   !Number.isInteger(agrupamento) ||
-  (condutoresCarregados !== 2 && condutoresCarregados !== 3)
+  (condutoresCarregados !== 2 && condutoresCarregados !== 3) ||
+  (condutoresCarregados === 2 && disposicaoF !== "justapostos") ||
+  (condutoresCarregados === 3 &&
+    disposicaoF !== "trifolio" && disposicaoF !== "plano")
 ) {
-    resultado.textContent = "Preencha os dados corretamente.";
-    return;
+  resultado.textContent = "Preencha os dados corretamente.";
+  return;
   }
 
   let corrente;
