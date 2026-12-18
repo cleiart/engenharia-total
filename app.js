@@ -146,6 +146,7 @@ const agrupamento = Number(document.getElementById("agrupamentoCircuitos").value
   const tipoEnterrado = document.getElementById("tipoEnterrado").value;
   
 const condutoresCarregados = Number(document.getElementById("condutoresCarregados").value);
+ const disposicaoF = document.getElementById("disposicaoF").value;
   const resultado = document.getElementById("resultadoDimensionamento");
 
   if (
