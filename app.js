@@ -1576,7 +1576,10 @@ function obterCapacidadeCorrente(
   if (!tabela) return null;
 
   if (metodo === "F") {
-    tabela = tabela[disposicaoF];
+      if (quantidade <= 8) {
+    indice = quantidade - 1;
+  } else if (quantidade <= 11) {
+    indictabela = tabela[disposicaoF];
     if (!tabela) return null;
   }
 
@@ -1584,4 +1587,76 @@ function obterCapacidadeCorrente(
 
   return capacidade !== undefined ? capacidade : null;
 }
+
+function obterFatorAgrupamento(quantidade, disposicao, metodo) {
+  if (quantidade < 1 || !Number.isInteger(quantidade)) {
+    return null;
+  }
+
+  // Método D (enterrado) exige tabela específica.
+  if (metodo === "D") return null;
+
+  const fatores = {
+    feixe: [
+      1.00, 0.80, 0.70, 0.65, 0.60,
+      0.57, 0.54, 0.52, 0.50, 0.45,
+      0.41, 0.38
+    ],
+
+    camada: [
+      1.00, 0.85, 0.79, 0.75, 0.73,
+      0.72, 0.72, 0.71, 0.70, 0.70,
+      0.70, 0.70
+    ],
+
+    bandeja_perfurada: [
+      1.00, 0.88, 0.82, 0.77, 0.75,
+      0.73, 0.73, 0.72, 0.72, 0.72,
+      0.72, 0.72
+    ],
+
+    leito: [
+      1.00, 0.87, 0.82, 0.80, 0.80,
+      0.79, 0.79, 0.78, 0.78, 0.78,
+      0.78, 0.78
+    ]
+  };
+
+  let tabela;
+
+  if (disposicao === "feixe") {
+    tabela = fatores.feixe;
+  } else if (
+    disposicao === "camada" ||
+    disposicao === "bandeja_nao_perfurada"
+  ) {
+    if (metodo !== "C") return null;
+    tabela = fatores.camada;
+  } else if (disposicao === "bandeja_perfurada") {
+    if (metodo !== "E" && metodo !== "F") return null;
+    tabela = fatores.bandeja_perfurada;
+  } else if (disposicao === "leito") {
+    if (metodo !== "E" && metodo !== "F") return null;
+    tabela = fatores.leito;
+  } else {
+    return null;
+  }
+
+  let indice;
+
+  if (quantidade <= 8) {
+    indice = quantidade - 1;
+  } else if (quantidade <= 11) {
+    indice = 8;
+  } else if (quantidade <= 15) {
+    indice = 9;
+  } else if (quantidade <= 19) {
+    indice = 10;
+  } else {
+    indice = 11;
+  }
+
+  return tabela[indice];
+}
+
 console.log("Biblioteca de capacidade de corrente preparada!");
