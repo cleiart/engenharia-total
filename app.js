@@ -1554,4 +1554,34 @@ F: {
 }
 };
 
+function obterCapacidadeCorrente(
+  metodo,
+  material,
+  isolacao,
+  condutores,
+  secao,
+  disposicaoF
+) {
+  let tabela = tabelaCapacidadeCorrente[metodo];
+
+  if (!tabela) return null;
+
+  tabela = tabela[material];
+  if (!tabela) return null;
+
+  tabela = tabela[isolacao];
+  if (!tabela) return null;
+
+  tabela = tabela[condutores];
+  if (!tabela) return null;
+
+  if (metodo === "F") {
+    tabela = tabela[disposicaoF];
+    if (!tabela) return null;
+  }
+
+  const capacidade = tabela[secao];
+
+  return capacidade !== undefined ? capacidade : null;
+}
 console.log("Biblioteca de capacidade de corrente preparada!");
