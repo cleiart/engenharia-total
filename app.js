@@ -233,33 +233,122 @@ function obterFatorTemperatura(temperatura, isolacao, metodo) {
     };
   }
 
-  let secao;
-  let disjuntorTexto = "";
-
-  if (modo === "manual") {
-    secao = Number(document.getElementById("secaoManual").value);
-
-    const disjuntor = Number(document.getElementById("disjuntorManual").value);
-
-    disjuntorTexto = "\nDisjuntor escolhido: " + disjuntor + " A";
-
-    if (disjuntor < corrente) {
-      disjuntorTexto += "\nATENÇÃO: disjuntor abaixo da corrente calculada.";
-    }
-  } else {
-    secao = secoes.find(s => calcularQueda(s).percentual <= quedaMaxima);
-
-    if (!secao) {
-      resultado.textContent =
-        "Nenhuma seção da lista atende ao limite de queda de tensão. Será necessário avaliar uma seção maior.";
-      return;
-    }
-  }
 const fatorTemperatura = obterFatorTemperatura(
   temperatura,
   isolacao,
   metodo
 );
+
+const fatorAgrupamento = obterFatorAgrupamento(
+  agrupamento,
+  disposicaoAgrupamento,
+  metodo
+);
+
+if (fatorTemperatura === null) {
+  resultado.textContent =
+    "Temperatura fora da faixa disponível.";
+  return;
+}
+
+if (fatorAgrupamento === null) {
+  resultado.textContent =
+    "Fator de agrupamento indisponível para essa instalação.";
+  return;
+}
+
+let secao;
+let disjuntorTexto = "";
+let capacidadeBase;
+let capacidadeCorrigida;
+let avisoCapacidade = "";
+
+if (modo === "manual") {
+  secao = Number(
+    document.getElementById("secaoManual").value
+  );
+
+  const disjuntor = Number(
+    document.getElementById("disjuntorManual").value
+  );
+
+  if (!secoes.includes(secao)) {
+    resultado.textContent = "Selecione uma seção válida.";
+    return;
+  }
+
+  capacidadeBase = obterCapacidadeCorrente(
+    metodo,
+    material,
+    isolacao,
+    condutoresCarregados,
+    secao,
+    disposicaoF
+  );
+
+  if (capacidadeBase === null) {
+    resultado.textContent =
+      "Não existe capacidade cadastrada para essa combinação.";
+    return;
+  }
+
+  capacidadeCorrigida =
+    capacidadeBase * fatorTemperatura * fatorAgrupamento;
+
+  disjuntorTexto =
+    "\nDisjuntor escolhido: " + disjuntor + " A";
+
+  if (disjuntor < corrente) {
+    disjuntorTexto +=
+      "\nATENÇÃO: disjuntor abaixo da corrente calculada.";
+  }
+
+  if (corrente > capacidadeCorrigida) {
+    avisoCapacidade =
+      "\nATENÇÃO: corrente acima da capacidade corrigida do cabo.";
+  }
+
+} else {
+  secao = secoes.find(s => {
+    const capacidade = obterCapacidadeCorrente(
+      metodo,
+      material,
+      isolacao,
+      condutoresCarregados,
+      s,
+      disposicaoF
+    );
+
+    if (capacidade === null) return false;
+
+    const corrigida =
+      capacidade * fatorTemperatura * fatorAgrupamento;
+
+    return (
+      corrigida >= corrente &&
+      calcularQueda(s).percentual <= quedaMaxima
+    );
+  });
+
+  if (!secao) {
+    resultado.textContent =
+      "Nenhuma seção cadastrada atende aos critérios de corrente e queda de tensão.";
+    return;
+  }
+
+  capacidadeBase = obterCapacidadeCorrente(
+    metodo,
+    material,
+    isolacao,
+    condutoresCarregados,
+    secao,
+    disposicaoF
+  );
+
+  capacidadeCorrigida =
+    capacidadeBase * fatorTemperatura * fatorAgrupamento;
+}
+
 
 let descricaoInstalacao = "";
 
