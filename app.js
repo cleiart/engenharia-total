@@ -251,11 +251,6 @@ if (fatorTemperatura === null) {
   return;
 }
 
-if (fatorAgrupamento === null) {
-  resultado.textContent =
-    "Fator de agrupamento indisponível para essa instalação.";
-  return;
-}
 
 let secao;
 let disjuntorTexto = "";
