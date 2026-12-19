@@ -1588,56 +1588,75 @@ function obterCapacidadeCorrente(
   return capacidade !== undefined ? capacidade : null;
 }
 
+
 function obterFatorAgrupamento(quantidade, disposicao, metodo) {
-  if (quantidade < 1 || !Number.isInteger(quantidade)) {
+  if (
+    !Number.isInteger(quantidade) ||
+    quantidade < 1
+  ) {
     return null;
   }
 
-  // Método D (enterrado) exige tabela específica.
+  // Não usar a Tabela 42 para instalação enterrada.
   if (metodo === "D") return null;
 
   const fatores = {
     feixe: [
-      1.00, 0.80, 0.70, 0.65, 0.60,
-      0.57, 0.54, 0.52, 0.50, 0.45,
-      0.41, 0.38
+      1.00, 0.80, 0.70, 0.65,
+      0.60, 0.57, 0.54, 0.52,
+      0.50, 0.45, 0.41, 0.38
     ],
 
     camada: [
-      1.00, 0.85, 0.79, 0.75, 0.73,
-      0.72, 0.72, 0.71, 0.70, 0.70,
-      0.70, 0.70
+      1.00, 0.85, 0.79, 0.75,
+      0.73, 0.72, 0.72, 0.71,
+      0.70, 0.70, 0.70, 0.70
     ],
 
     bandeja_perfurada: [
-      1.00, 0.88, 0.82, 0.77, 0.75,
-      0.73, 0.73, 0.72, 0.72, 0.72,
-      0.72, 0.72
+      1.00, 0.88, 0.82, 0.77,
+      0.75, 0.73, 0.73, 0.72,
+      0.72, 0.72, 0.72, 0.72
     ],
 
     leito: [
-      1.00, 0.87, 0.82, 0.80, 0.80,
-      0.79, 0.79, 0.78, 0.78, 0.78,
-      0.78, 0.78
+      1.00, 0.87, 0.82, 0.80,
+      0.80, 0.79, 0.79, 0.78,
+      0.78, 0.78, 0.78, 0.78
     ]
   };
 
   let tabela;
 
   if (disposicao === "feixe") {
+    if (!["B1", "B2", "C", "E", "F"].includes(metodo)) {
+      return null;
+    }
+
     tabela = fatores.feixe;
+
   } else if (
     disposicao === "camada" ||
     disposicao === "bandeja_nao_perfurada"
   ) {
     if (metodo !== "C") return null;
+
     tabela = fatores.camada;
+
   } else if (disposicao === "bandeja_perfurada") {
-    if (metodo !== "E" && metodo !== "F") return null;
+    if (metodo !== "E" && metodo !== "F") {
+      return null;
+    }
+
     tabela = fatores.bandeja_perfurada;
+
   } else if (disposicao === "leito") {
-    if (metodo !== "E" && metodo !== "F") return null;
+    if (metodo !== "E" && metodo !== "F") {
+      return null;
+    }
+
     tabela = fatores.leito;
+
   } else {
     return null;
   }
@@ -1658,5 +1677,6 @@ function obterFatorAgrupamento(quantidade, disposicao, metodo) {
 
   return tabela[indice];
 }
+
 
 console.log("Biblioteca de capacidade de corrente preparada!");
