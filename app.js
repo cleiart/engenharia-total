@@ -268,6 +268,14 @@ if (modo === "manual") {
   const disjuntor = Number(
     document.getElementById("disjuntorManual").value
   );
+  const fabricantesCadastrados = JSON.parse(
+  localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
+);
+
+const disjuntoresCompatíveis = fabricantesCadastrados.filter(item =>
+  item.corrente === disjuntor &&
+  item.curva === curvaDisjuntor
+);
 const curvaDisjuntor = document.getElementById(
   "curvaDisjuntorManual"
 ).value;
