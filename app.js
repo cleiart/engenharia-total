@@ -271,6 +271,14 @@ if (modo === "manual") {
 const curvaDisjuntor = document.getElementById(
   "curvaDisjuntorManual"
 ).value;
+  if (
+  !Number.isFinite(curtoCircuitoPresumido) ||
+  curtoCircuitoPresumido <= 0
+) {
+  resultado.textContent =
+    "Informe uma corrente de curto-circuito presumida válida, em kA.";
+  return;
+  }
   const curtoCircuitoPresumido = Number(
   document.getElementById("curtoCircuitoPresumido").value
 );
