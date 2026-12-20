@@ -313,7 +313,12 @@ if (modo === "manual") {
       s,
       disposicaoF
     );
-
+console.log(
+  "TESTE MÉTODO F:",
+  "Disposição:", disposicaoF,
+  "Seção:", s,
+  "Capacidade:", capacidade
+);
     if (capacidade === null) return false;
 
     const corrigida =
