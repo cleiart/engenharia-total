@@ -294,8 +294,9 @@ const curvaDisjuntor = document.getElementById(
   capacidadeCorrigida =
     capacidadeBase * fatorTemperatura * fatorAgrupamento;
 
-  disjuntorTexto =
-    "\nDisjuntor escolhido: " + disjuntor + " A";
+disjuntorTexto =
+  "\nDisjuntor escolhido: " + disjuntor + " A" +
+  "\nCurva de disparo: " + curvaDisjuntor;
 
   if (disjuntor < corrente) {
     disjuntorTexto +=
