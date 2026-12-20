@@ -730,6 +730,7 @@ function salvarDisjuntorFabricante() {
   const corrente = Number(document.getElementById("correnteFabricante").value);
   const curva = document.getElementById("curvaFabricante").value;
   const ka = Number(document.getElementById("kaFabricante").value);
+  const tipoKa = document.getElementById("tipoKaFabricante").value;
   const tensao = Number(document.getElementById("tensaoFabricante").value);
   const referencia = document.getElementById("referenciaFabricante").value.trim();
 
@@ -750,7 +751,8 @@ function salvarDisjuntorFabricante() {
     corrente,
     curva,
     ka,
-    tensao,
+tipoKa,
+tensao,
     referencia,
     dataCadastro: new Date().toISOString()
   };
