@@ -276,6 +276,16 @@ const disjuntoresCompatíveis = fabricantesCadastrados.filter(item =>
   item.corrente === disjuntor &&
   item.curva === curvaDisjuntor
 );
+  const resultadoInterrupcao = disjuntoresCompatíveis.map(item => {
+  const atende = item.ka >= curtoCircuitoPresumido;
+
+  return {
+    marca: item.marca,
+    modelo: item.modelo,
+    capacidadeKA: item.ka,
+    atende
+  };
+});
 const curvaDisjuntor = document.getElementById(
   "curvaDisjuntorManual"
 ).value;
