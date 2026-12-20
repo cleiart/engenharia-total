@@ -311,7 +311,16 @@ disjuntorTexto =
   disjuntorTexto +=
     "\nATENÇÃO: disjuntor acima da capacidade corrigida do cabo.";
   }
-
+if (
+  corrente <= disjuntor &&
+  disjuntor <= capacidadeCorrigida
+) {
+  disjuntorTexto +=
+    "\nCoordenação de sobrecarga: ATENDE (Ib ≤ In ≤ Iz).";
+} else {
+  disjuntorTexto +=
+    "\nCoordenação de sobrecarga: NÃO ATENDE (Ib ≤ In ≤ Iz).";
+}
 } else {
   secao = secoes.find(s => {
     const capacidade = obterCapacidadeCorrente(
