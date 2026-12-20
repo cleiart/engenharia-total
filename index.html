@@ -204,7 +204,14 @@
   <option value="C" selected>Curva C</option>
   <option value="D">Curva D</option>
 </select>
-  
+  <label>Corrente de curto-circuito presumida (kA)</label>
+<input
+  type="number"
+  id="curtoCircuitoPresumido"
+  step="0.1"
+  min="0"
+  placeholder="Ex.: 4.5"
+>
 </div>
 
 <button onclick="calcularDimensionamento()">
