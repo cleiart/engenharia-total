@@ -1769,3 +1769,27 @@ function obterFatorAgrupamento(quantidade, disposicao, metodo) {
 
 
 console.log("Biblioteca de capacidade de corrente preparada!");
+function configurarDisposicaoF() {
+  const metodo = document.getElementById("metodoInstalacao");
+  const campo = document.getElementById("campoDisposicaoF");
+
+  if (!metodo || !campo) return;
+
+  function atualizarDisposicaoF() {
+    campo.style.display =
+      metodo.value === "F" ? "block" : "none";
+  }
+
+  metodo.addEventListener("change", atualizarDisposicaoF);
+
+  atualizarDisposicaoF();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    configurarDisposicaoF
+  );
+} else {
+  configurarDisposicaoF();
+}
