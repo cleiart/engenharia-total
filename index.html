@@ -117,7 +117,7 @@
 
 <label>Método de instalação</label>
 
-<select id="metodoInstalacao">
+<select id="metodoInstalacao" onchange="document.getElementById('campoDisposicaoF').style.display = this.value === 'F' ? 'block' : 'none';">
   <option value="B1">B1 - Condutores isolados em eletroduto</option>
   <option value="B2">B2 - Cabo multipolar em eletroduto</option>
   <option value="C">C - Cabos sobre superfície</option>
