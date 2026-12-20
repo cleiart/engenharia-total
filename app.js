@@ -302,6 +302,10 @@ if (modo === "manual") {
     avisoCapacidade =
       "\nATENÇÃO: corrente acima da capacidade corrigida do cabo.";
   }
+  if (disjuntor > capacidadeCorrigida) {
+  disjuntorTexto +=
+    "\nATENÇÃO: disjuntor acima da capacidade corrigida do cabo.";
+  }
 
 } else {
   secao = secoes.find(s => {
