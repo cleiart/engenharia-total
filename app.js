@@ -118,6 +118,8 @@ if ("serviceWorker" in navigator) {
 }
 
 function atualizarModoDimensionamento() {
+  const curva = document.getElementById("curvaDisjuntorManual");
+console.log("Campo da curva encontrado:", curva);
   const modo = document.getElementById("modoDimensionamento").value;
   const campos = document.getElementById("camposManuais");
 
