@@ -271,6 +271,9 @@ if (modo === "manual") {
 const curvaDisjuntor = document.getElementById(
   "curvaDisjuntorManual"
 ).value;
+  const curtoCircuitoPresumido = Number(
+  document.getElementById("curtoCircuitoPresumido").value
+);
   if (!secoes.includes(secao)) {
     resultado.textContent = "Selecione uma seção válida.";
     return;
