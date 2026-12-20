@@ -266,17 +266,37 @@ if (modo === "manual") {
   );
 
   const disjuntor = Number(
-    document.getElementById("disjuntorManual").value
-  );
-  const fabricantesCadastrados = JSON.parse(
+  const disjuntor = Number(
+  document.getElementById("disjuntorManual").value
+);
+
+const curvaDisjuntor = document.getElementById(
+  "curvaDisjuntorManual"
+).value;
+
+const curtoCircuitoPresumido = Number(
+  document.getElementById("curtoCircuitoPresumido").value
+);
+
+if (
+  !Number.isFinite(curtoCircuitoPresumido) ||
+  curtoCircuitoPresumido <= 0
+) {
+  resultado.textContent =
+    "Informe uma corrente de curto-circuito presumida válida, em kA.";
+  return;
+}
+
+const fabricantesCadastrados = JSON.parse(
   localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
 );
 
-const disjuntoresCompatíveis = fabricantesCadastrados.filter(item =>
+const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
   item.corrente === disjuntor &&
   item.curva === curvaDisjuntor
 );
-  const resultadoInterrupcao = disjuntoresCompatíveis.map(item => {
+
+const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
   const atende = item.ka >= curtoCircuitoPresumido;
 
   return {
