@@ -266,8 +266,11 @@ if (modo === "manual") {
   );
 
   const disjuntor = Number(
-  const disjuntor = Number(
   document.getElementById("disjuntorManual").value
+);
+
+const polosDisjuntor = Number(
+  document.getElementById("polosDisjuntorManual").value
 );
 
 const curvaDisjuntor = document.getElementById(
