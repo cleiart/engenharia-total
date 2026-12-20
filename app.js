@@ -1643,6 +1643,7 @@ F: {
 }
 };
 
+
 function obterCapacidadeCorrente(
   metodo,
   material,
@@ -1664,11 +1665,11 @@ function obterCapacidadeCorrente(
   tabela = tabela[condutores];
   if (!tabela) return null;
 
+  // Método F possui tabelas diferentes
+  // para cada disposição dos cabos.
   if (metodo === "F") {
-      if (quantidade <= 8) {
-    indice = quantidade - 1;
-  } else if (quantidade <= 11) {
-    indictabela = tabela[disposicaoF];
+    tabela = tabela[disposicaoF];
+
     if (!tabela) return null;
   }
 
@@ -1676,6 +1677,7 @@ function obterCapacidadeCorrente(
 
   return capacidade !== undefined ? capacidade : null;
 }
+
 
 
 function obterFatorAgrupamento(quantidade, disposicao, metodo) {
