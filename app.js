@@ -326,7 +326,19 @@ const curvaDisjuntor = document.getElementById(
 disjuntorTexto =
   "\nDisjuntor escolhido: " + disjuntor + " A" +
   "\nCurva de disparo: " + curvaDisjuntor;
-
+if (resultadoInterrupcao.length === 0) {
+  disjuntorTexto +=
+    "\nCapacidade de interrupção: NÃO VERIFICADA - fabricante não cadastrado.";
+} else {
+  resultadoInterrupcao.forEach(item => {
+    disjuntorTexto +=
+      "\nFabricante: " + item.marca +
+      " | Modelo: " + item.modelo +
+      " | Capacidade: " + item.capacidadeKA + " kA" +
+      "\nVerificação de kA: " +
+      (item.atende ? "ATENDE À COMPARAÇÃO" : "NÃO ATENDE À COMPARAÇÃO");
+  });
+}
   if (disjuntor < corrente) {
     disjuntorTexto +=
       "\nATENÇÃO: disjuntor abaixo da corrente calculada.";
