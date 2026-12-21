@@ -295,9 +295,9 @@ const fabricantesCadastrados = JSON.parse(
 );
 
 const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
-  item.corrente === disjuntor &&
-  item.curva === curvaDisjuntor &&
-  item.polos === polosDisjuntor
+  Number(item.corrente) === Number(disjuntor) &&
+  String(item.curva).trim() === String(curvaDisjuntor).trim() &&
+  Number(item.polos) === Number(polosDisjuntor)
 );
 
 const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
