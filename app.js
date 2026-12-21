@@ -773,6 +773,7 @@ tensao,
   document.getElementById("modeloDisjuntor").value = "";
   document.getElementById("correnteFabricante").value = "";
   document.getElementById("kaFabricante").value = "";
+  document.getElementById("tipoKaFabricante").value = "Icn";
   document.getElementById("tensaoFabricante").value = "";
   document.getElementById("referenciaFabricante").value = "";
 
