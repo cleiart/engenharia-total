@@ -1,5 +1,4 @@
-
-const CACHE = "cleiart-multiobra-v4";
+const CACHE = "cleiart-multiobra-v5";
 
 const ARQUIVOS = [
   "./",
@@ -13,7 +12,9 @@ const ARQUIVOS = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(ARQUIVOS))
+    caches.open(CACHE)
+      .then(cache => cache.addAll(ARQUIVOS))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -25,16 +26,31 @@ self.addEventListener("activate", event => {
           .filter(chave => chave !== CACHE)
           .map(chave => caches.delete(chave))
       )
-    )
+    ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
+  const url = new URL(event.request.url);
+
+  if (
+    url.pathname.endsWith("/app.js") ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/")
+  ) {
+    event.respondWith(
+      fetch(event.request).catch(() =>
+        caches.match(event.request)
+      )
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      return cached || fetch(event.request);
-    })
+    caches.match(event.request).then(cached =>
+      cached || fetch(event.request)
+    )
   );
 });
