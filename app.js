@@ -252,7 +252,11 @@ if (fatorTemperatura === null) {
     "Temperatura fora da faixa disponível.";
   return;
 }
-
+if (fatorAgrupamento === null) {
+  resultado.textContent =
+    "Não existe fator de agrupamento disponível para essa combinação de instalação. Revise o método e a disposição dos circuitos.";
+  return;
+}
 
 let secao;
 let disjuntorTexto = "";
