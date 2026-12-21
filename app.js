@@ -301,12 +301,19 @@ const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
 );
 
 const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
-  const atende = item.ka >= curtoCircuitoPresumido;
+const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
+  const tipoCompativel = item.tipoKa === "Icn";
+
+  const atende =
+    tipoCompativel &&
+    item.ka >= curtoCircuitoPresumido;
 
   return {
     marca: item.marca,
     modelo: item.modelo,
     capacidadeKA: item.ka,
+    tipoKa: item.tipoKa,
+    tipoCompativel,
     atende
   };
 });
