@@ -301,12 +301,11 @@ const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
 );
 
 const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
-const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
   const tipoCompativel = item.tipoKa === "Icn";
 
   const atende =
     tipoCompativel &&
-    item.ka >= curtoCircuitoPresumido;
+    Number(item.ka) >= curtoCircuitoPresumido;
 
   return {
     marca: item.marca,
@@ -317,20 +316,6 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
     atende
   };
 });
-const curvaDisjuntor = document.getElementById(
-  "curvaDisjuntorManual"
-).value;
-  if (
-  !Number.isFinite(curtoCircuitoPresumido) ||
-  curtoCircuitoPresumido <= 0
-) {
-  resultado.textContent =
-    "Informe uma corrente de curto-circuito presumida válida, em kA.";
-  return;
-  }
-  const curtoCircuitoPresumido = Number(
-  document.getElementById("curtoCircuitoPresumido").value
-);
   if (!secoes.includes(secao)) {
     resultado.textContent = "Selecione uma seção válida.";
     return;
