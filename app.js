@@ -359,15 +359,25 @@ disjuntorTexto =
   "\nCurva de disparo: " + curvaDisjuntor;
 if (resultadoInterrupcao.length === 0) {
   disjuntorTexto +=
-    "\nCapacidade de interrupção: NÃO VERIFICADA - fabricante não cadastrado.";
+    "\nCapacidade de interrupção: NÃO VERIFICADA - nenhum modelo compatível cadastrado.";
 } else {
   resultadoInterrupcao.forEach(item => {
     disjuntorTexto +=
       "\nFabricante: " + item.marca +
       " | Modelo: " + item.modelo +
       " | Capacidade: " + item.capacidadeKA + " kA" +
-      "\nVerificação de kA: " +
-      (item.atende ? "ATENDE À COMPARAÇÃO" : "NÃO ATENDE À COMPARAÇÃO");
+      " | Classificação: " + item.tipoKa;
+
+    if (!item.tipoCompativel) {
+      disjuntorTexto +=
+        "\nVerificação de kA: NÃO COMPARADA AUTOMATICAMENTE - requer análise técnica.";
+    } else {
+      disjuntorTexto +=
+        "\nVerificação numérica de kA: " +
+        (item.atende
+          ? "ATENDE À COMPARAÇÃO"
+          : "NÃO ATENDE À COMPARAÇÃO");
+    }
   });
 }
   if (disjuntor < corrente) {
