@@ -303,12 +303,7 @@ const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
   String(item.curva).trim() === String(curvaDisjuntor).trim() &&
   Number(item.polos) === Number(polosDisjuntor)
 );
-alert(
-  "Fabricantes cadastrados: " + fabricantesCadastrados.length +
-  "\nModelos compatíveis: " + disjuntoresCompativeis.length +
-  "\nDados encontrados: " +
-  JSON.stringify(disjuntoresCompativeis)
-);
+
 const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
   const tipoCompativel = item.tipoKa === "Icn";
 
