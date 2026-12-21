@@ -874,6 +874,8 @@ function editarDisjuntorFabricante(indice) {
   document.getElementById("correnteFabricante").value = item.corrente;
   document.getElementById("curvaFabricante").value = item.curva;
   document.getElementById("kaFabricante").value = item.ka;
+  document.getElementById("tipoKaFabricante").value =
+  item.tipoKa || "Icn";
   document.getElementById("tensaoFabricante").value = item.tensao;
   document.getElementById("referenciaFabricante").value = item.referencia;
 
