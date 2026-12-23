@@ -260,8 +260,14 @@ if (fatorTemperatura === null) {
   return;
 }
 if (fatorAgrupamento === null) {
-  resultado.textContent =
-    "Não existe fator de agrupamento disponível para essa combinação de instalação. Revise o método e a disposição dos circuitos.";
+  if (metodo === "D") {
+    resultado.textContent =
+      "O dimensionamento para instalações enterradas está em desenvolvimento. Os fatores específicos ainda precisam ser implementados e validados.";
+  } else {
+    resultado.textContent =
+      "Não existe fator de agrupamento disponível para essa combinação de instalação. Revise o método e a disposição dos circuitos.";
+  }
+
   return;
 }
 
