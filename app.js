@@ -159,7 +159,9 @@ const condutoresCarregados = Number(document.getElementById("condutoresCarregado
   tensao <= 0 || potencia <= 0 || fp <= 0 || fp > 1 ||
   comprimento <= 0 || quedaMaxima <= 0 ||
   temperatura < 0 ||   !Number.isFinite(distanciaCircuitosEnterrados) ||
-  distanciaCircuitosEnterrados < 0 || agrupamento < 1 ||
+  distanciaCircuitosEnterrados < 0 || (metodo === "D" &&
+  agrupamento > 1 &&
+  distanciaEnterradaTexto === "") || agrupamento < 1 ||
   !Number.isInteger(agrupamento) ||
   (condutoresCarregados !== 2 && condutoresCarregados !== 3) ||
   (condutoresCarregados === 2 && disposicaoF !== "justapostos") ||
