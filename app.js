@@ -149,6 +149,8 @@ const agrupamento = Number(document.getElementById("agrupamentoCircuitos").value
   const distanciaCircuitosEnterrados = Number(
   document.getElementById("distanciaCircuitosEnterrados").value
 );
+  const distanciaEnterradaTexto =
+  document.getElementById("distanciaCircuitosEnterrados").value.trim();
 const condutoresCarregados = Number(document.getElementById("condutoresCarregados").value);
  const disposicaoF = document.getElementById("disposicaoF").value;
   const resultado = document.getElementById("resultadoDimensionamento");
