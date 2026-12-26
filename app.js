@@ -158,27 +158,35 @@ const condutoresCarregados = Number(document.getElementById("condutoresCarregado
   if (
   tensao <= 0 || potencia <= 0 || fp <= 0 || fp > 1 ||
   comprimento <= 0 || quedaMaxima <= 0 ||
-  temperatura < 0 ||   !Number.isFinite(distanciaCircuitosEnterrados) ||
-  distanciaCircuitosEnterrados < 0 || (metodo === "D" &&
-  agrupamento > 1 &&
-  distanciaEnterradaTexto === "") || agrupamento < 1 ||
+  temperatura < 0 ||
+  !Number.isFinite(distanciaCircuitosEnterrados) ||
+  distanciaCircuitosEnterrados < 0 ||
+  (metodo === "D" &&
+    agrupamento > 1 &&
+    distanciaEnterradaTexto === "") ||
+  agrupamento < 1 ||
   !Number.isInteger(agrupamento) ||
-  (condutoresCarregados !== 2 && condutoresCarregados !== 3) ||
-  (condutoresCarregados === 2 && disposicaoF !== "justapostos") ||
-  (condutoresCarregados === 3 &&
-    disposicaoF !== "trifolio" && disposicaoF !== "plano")
+  (
+    metodo === "F" && (
+      (condutoresCarregados !== 2 && condutoresCarregados !== 3) ||
+      (condutoresCarregados === 2 && disposicaoF !== "justapostos") ||
+      (condutoresCarregados === 3 &&
+        disposicaoF !== "trifolio" &&
+        disposicaoF !== "plano")
+    )
+  )
 ) {
   resultado.textContent = "Preencha os dados corretamente.";
   return;
-  }
+}
 
-  let corrente;
+let corrente;
 
-  if (fase === "tri") {
-    corrente = potencia / (Math.sqrt(3) * tensao * fp);
-  } else {
-    corrente = potencia / (tensao * fp);
-  }
+if (fase === "tri") {
+  corrente = potencia / (Math.sqrt(3) * tensao * fp);
+} else {
+  corrente = potencia / (tensao * fp);
+}
 
   const resistividade = material === "cobre" ? 0.0175 : 0.0282;
   const fatorFase = fase === "tri" ? Math.sqrt(3) : 2;
