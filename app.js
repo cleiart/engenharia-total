@@ -761,13 +761,13 @@ function salvarDisjuntorFabricante() {
   const curva = document.getElementById("curvaFabricante").value;
   const ka = Number(document.getElementById("kaFabricante").value);
   const tipoKa = document.getElementById("tipoKaFabricante").value;
-  const tensao = Number(document.getElementById("tensaoFabricante").value);
+  const tensao = document.getElementById("tensaoFabricante").value.trim();
   const referencia = document.getElementById("referenciaFabricante").value.trim();
 
   if (!marca || !modelo || !referencia ||
-      corrente <= 0 || ka <= 0 || tensao <= 0) {
-    alert("Preencha todos os campos com dados válidos.");
-    return;
+    corrente <= 0 || ka <= 0 || !tensao) {
+  alert("Preencha todos os campos com dados válidos.");
+  return;
   }
 
   const disjuntores = JSON.parse(
