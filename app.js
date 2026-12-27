@@ -306,14 +306,8 @@ const curtoCircuitoPresumido = Number(
   document.getElementById("curtoCircuitoPresumido").value
 );
 
-if (
-  !Number.isFinite(curtoCircuitoPresumido) ||
-  curtoCircuitoPresumido <= 0
-) {
-  resultado.textContent =
-    "Informe uma corrente de curto-circuito presumida válida, em kA.";
-  return;
-}
+// A corrente de curto-circuito será obtida
+// futuramente pelo cálculo automático.
 
 const fabricantesCadastrados = JSON.parse(
   localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
