@@ -318,6 +318,7 @@ const fabricantesCadastrados = JSON.parse(
   localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
 );
 
+
 const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
   Number(item.corrente) === Number(disjuntor) &&
   String(item.curva).trim() === String(curvaDisjuntor).trim() &&
@@ -325,22 +326,50 @@ const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
 );
 
 const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
-  const tipoCompativel = item.tipoKa === "Icn";
+  const capacidades = item.capacidades || [{
+    tensao: item.tensao || "",
+    ka: item.ka,
+    tipoKa: item.tipoKa || "Icn"
+  }];
+
+  const capacidadeEncontrada = capacidades.find(capacidade => {
+    const tensoes = String(capacidade.tensao)
+      .split("/")
+      .map(valor => Number(valor.trim()));
+
+    return tensoes.includes(tensao);
+  });
+
+  if (!capacidadeEncontrada) {
+    return {
+      marca: item.marca,
+      modelo: item.modelo,
+      capacidadeKA: null,
+      tipoKa: null,
+      tipoCompativel: false,
+      atende: false,
+      tensaoCompativel: false
+    };
+  }
+
+  const tipoCompativel = capacidadeEncontrada.tipoKa === "Icn";
 
   const atende =
-  curtoCircuitoPresumido !== null &&
-  tipoCompativel &&
-  Number(item.ka) >= curtoCircuitoPresumido;
+    curtoCircuitoPresumido !== null &&
+    tipoCompativel &&
+    Number(capacidadeEncontrada.ka) >= curtoCircuitoPresumido;
 
   return {
     marca: item.marca,
     modelo: item.modelo,
-    capacidadeKA: item.ka,
-    tipoKa: item.tipoKa,
+    capacidadeKA: capacidadeEncontrada.ka,
+    tipoKa: capacidadeEncontrada.tipoKa,
     tipoCompativel,
-    atende
+    atende,
+    tensaoCompativel: true
   };
 });
+
   if (!secoes.includes(secao)) {
     resultado.textContent = "Selecione uma seção válida.";
     return;
