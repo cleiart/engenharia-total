@@ -704,29 +704,40 @@ polosDisjuntores.forEach(polos => {
 
 
 
+
 function consultarDisjuntores() {
   const polos = document.getElementById("filtroPolosDisjuntor").value;
   const corrente = document.getElementById("filtroCorrenteDisjuntor").value;
   const curva = document.getElementById("filtroCurvaDisjuntor").value;
   const ka = document.getElementById("filtroKADisjuntor").value;
 
-  const genericos = bibliotecaDisjuntores
-    .filter(item =>
-      (polos === "todos" || item.polos === Number(polos)) &&
-      (corrente === "todos" || item.corrente === Number(corrente)) &&
-      (curva === "todas" || item.curva === curva)
-    );
+  const genericos = bibliotecaDisjuntores.filter(item =>
+    (polos === "todos" || item.polos === Number(polos)) &&
+    (corrente === "todos" || item.corrente === Number(corrente)) &&
+    (curva === "todas" || item.curva === curva)
+  );
 
   const fabricantes = JSON.parse(
     localStorage.getItem("engenhariaDisjuntoresFabricantes") || "[]"
   );
 
-  const reais = fabricantes.filter(item =>
-    (polos === "todos" || item.polos === Number(polos)) &&
-    (corrente === "todos" || item.corrente === Number(corrente)) &&
-    (curva === "todas" || item.curva === curva) &&
-    (ka === "todas" || item.ka === Number(ka))
-  );
+  const reais = fabricantes.filter(item => {
+    const capacidades = item.capacidades || [{
+      ka: item.ka
+    }];
+
+    const atendeKA = ka === "todas" ||
+      capacidades.some(capacidade =>
+        Number(capacidade.ka) === Number(ka)
+      );
+
+    return (
+      (polos === "todos" || Number(item.polos) === Number(polos)) &&
+      (corrente === "todos" || Number(item.corrente) === Number(corrente)) &&
+      (curva === "todas" || item.curva === curva) &&
+      atendeKA
+    );
+  });
 
   const resultado = document.getElementById("resultadoDisjuntores");
   resultado.textContent = "";
@@ -747,12 +758,25 @@ function consultarDisjuntores() {
   });
 
   reais.forEach(item => {
+    const capacidades = item.capacidades || [{
+      tensao: item.tensao || "",
+      ka: item.ka,
+      tipoKa: item.tipoKa || "Icn"
+    }];
+
+    const resumo = capacidades.map(capacidade =>
+      capacidade.ka + " kA (" +
+      capacidade.tipoKa + ") em " +
+      capacidade.tensao + " V"
+    ).join(" | ");
+
     const bloco = document.createElement("p");
     bloco.textContent =
       "FABRICANTE | " + item.marca + " | " +
       item.modelo + " | " + item.polos + " polos | " +
       item.corrente + " A | Curva " + item.curva +
-      " | " + item.ka + " kA | " + item.tensao + " V";
+      " | " + resumo;
+
     resultado.appendChild(bloco);
   });
 
