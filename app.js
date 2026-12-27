@@ -795,14 +795,26 @@ function consultarDisjuntoresFabricantes() {
   const resultado = document.getElementById("resultadoDisjuntores");
 
   if (lista.length === 0) {
-    resultado.innerHTML =
-      "<p>Nenhum disjuntor de fabricante cadastrado ainda.</p>";
+    resultado.textContent =
+      "Nenhum disjuntor de fabricante cadastrado ainda.";
     return;
   }
 
-  resultado.innerHTML = "<h3>Disjuntores de fabricantes cadastrados</h3>";
+  resultado.textContent = "Disjuntores de fabricantes cadastrados";
 
   lista.forEach(item => {
+    const capacidades = item.capacidades || [{
+      tensao: item.tensao || "",
+      ka: item.ka,
+      tipoKa: item.tipoKa || "Icn"
+    }];
+
+    const resumo = capacidades.map(capacidade =>
+      capacidade.tensao + " V: " +
+      capacidade.ka + " kA (" +
+      capacidade.tipoKa + ")"
+    ).join(" | ");
+
     const bloco = document.createElement("p");
 
     bloco.textContent =
@@ -810,13 +822,12 @@ function consultarDisjuntoresFabricantes() {
       item.modelo + " | " +
       item.polos + " polos | " +
       item.corrente + " A | Curva " +
-      item.curva + " | " +
-      item.ka + " kA | " +
-      item.tensao + " V";
+      item.curva + " | " + resumo;
 
     resultado.appendChild(bloco);
   });
 }
+
 console.log("Biblioteca de disjuntores carregada!");
 console.log("Total de combinações:", bibliotecaDisjuntores.length);
 const chaveDisjuntoresFabricantes = "engenhariaDisjuntoresFabricantes";
