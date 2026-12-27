@@ -328,8 +328,9 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
   const tipoCompativel = item.tipoKa === "Icn";
 
   const atende =
-    tipoCompativel &&
-    Number(item.ka) >= curtoCircuitoPresumido;
+  curtoCircuitoPresumido !== null &&
+  tipoCompativel &&
+  Number(item.ka) >= curtoCircuitoPresumido;
 
   return {
     marca: item.marca,
