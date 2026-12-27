@@ -324,7 +324,6 @@ const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
   String(item.curva).trim() === String(curvaDisjuntor).trim() &&
   Number(item.polos) === Number(polosDisjuntor)
 );
-
 const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
   const capacidades = item.capacidades || [{
     tensao: item.tensao || "",
@@ -332,10 +331,10 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
     tipoKa: item.tipoKa || "Icn"
   }];
 
-  const capacidadeEncontrada = capacidades.find(capacidade => {
-    const capacidadeEncontrada = capacidades.find(capacidade => {
-  return Number(String(capacidade.tensao).trim()) === tensao;
-});
+  const capacidadeEncontrada = capacidades.find(capacidade =>
+    Number(String(capacidade.tensao).trim()) === tensao
+  );
+
   if (!capacidadeEncontrada) {
     return {
       marca: item.marca,
