@@ -861,9 +861,13 @@ function salvarDisjuntorFabricante() {
     const tensao = partes[0];
     const ka = Number(partes[1].replace(",", "."));
     const tipoKa = partes[2].toUpperCase();
-
-    if (!tensao || !Number.isFinite(ka) || ka <= 0 ||
-        !["ICN", "ICU", "ICS"].includes(tipoKa)) {
+if (
+  !/^\d+(\.\d+)?$/.test(tensao) ||
+  Number(tensao) <= 0 ||
+  !Number.isFinite(ka) ||
+  ka <= 0 ||
+  !["ICN", "ICU", "ICS"].includes(tipoKa)
+) {
       alert("Verifique os dados da linha: " + linha);
       return;
     }
