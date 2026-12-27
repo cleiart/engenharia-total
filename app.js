@@ -378,15 +378,18 @@ if (resultadoInterrupcao.length === 0) {
       " | Capacidade: " + item.capacidadeKA + " kA" +
       " | Classificação: " + item.tipoKa;
 
-    if (!item.tipoCompativel) {
-      disjuntorTexto +=
-        "\nVerificação de kA: NÃO COMPARADA AUTOMATICAMENTE - requer análise técnica.";
-    } else {
-      disjuntorTexto +=
-        "\nVerificação numérica de kA: " +
-        (item.atende
-          ? "ATENDE À COMPARAÇÃO"
-          : "NÃO ATENDE À COMPARAÇÃO");
+    if (curtoCircuitoPresumido === null) {
+  disjuntorTexto +=
+    "\nVerificação de kA: PENDENTE - informe a corrente de curto-circuito presumida para concluir a comparação.";
+} else if (!item.tipoCompativel) {
+  disjuntorTexto +=
+    "\nVerificação de kA: NÃO COMPARADA AUTOMATICAMENTE - requer análise técnica.";
+} else {
+  disjuntorTexto +=
+    "\nVerificação numérica de kA: " +
+    (item.atende
+      ? "ATENDE À COMPARAÇÃO"
+      : "NÃO ATENDE À COMPARAÇÃO");
     }
   });
 }
