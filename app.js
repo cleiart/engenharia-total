@@ -927,14 +927,26 @@ function editarDisjuntorFabricante(indice) {
   document.getElementById("polosFabricante").value = item.polos;
   document.getElementById("correnteFabricante").value = item.corrente;
   document.getElementById("curvaFabricante").value = item.curva;
-  document.getElementById("kaFabricante").value = item.ka;
-  document.getElementById("tipoKaFabricante").value =
-  item.tipoKa || "Icn";
-  document.getElementById("tensaoFabricante").value = item.tensao;
-  document.getElementById("referenciaFabricante").value = item.referencia;
+
+  const capacidades = item.capacidades || [{
+    tensao: item.tensao || "",
+    ka: item.ka || "",
+    tipoKa: item.tipoKa || "Icn"
+  }];
+
+  document.getElementById("capacidadesFabricante").value =
+    capacidades.map(capacidade =>
+      capacidade.tensao + ";" +
+      capacidade.ka + ";" +
+      capacidade.tipoKa
+    ).join("\n");
+
+  document.getElementById("referenciaFabricante").value =
+    item.referencia || "";
 
   alert("Altere os dados e salve para atualizar o disjuntor.");
 }
+
 
 mostrarDisjuntoresFabricantes();
 
