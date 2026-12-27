@@ -333,13 +333,9 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
   }];
 
   const capacidadeEncontrada = capacidades.find(capacidade => {
-    const tensoes = String(capacidade.tensao)
-      .split("/")
-      .map(valor => Number(valor.trim()));
-
-    return tensoes.includes(tensao);
-  });
-
+    const capacidadeEncontrada = capacidades.find(capacidade => {
+  return Number(String(capacidade.tensao).trim()) === tensao;
+});
   if (!capacidadeEncontrada) {
     return {
       marca: item.marca,
