@@ -850,6 +850,7 @@ function salvarDisjuntorFabricante() {
 
 let indiceEdicaoDisjuntor = -1;
 
+
 function mostrarDisjuntoresFabricantes() {
   const lista = document.getElementById("listaFabricantes");
 
@@ -867,12 +868,25 @@ function mostrarDisjuntoresFabricantes() {
   disjuntores.forEach((item, indice) => {
     const bloco = document.createElement("div");
 
+    const capacidades = item.capacidades || [{
+      tensao: item.tensao || "",
+      ka: item.ka || "",
+      tipoKa: item.tipoKa || "Icn"
+    }];
+
+    const resumoCapacidades = capacidades.map(capacidade =>
+      capacidade.tensao + " V: " +
+      capacidade.ka + " kA (" +
+      capacidade.tipoKa + ")"
+    ).join(" | ");
+
     const dados = document.createElement("p");
+
     dados.textContent =
       item.marca + " | " + item.modelo + " | " +
       item.polos + " polos | " + item.corrente +
       " A | Curva " + item.curva + " | " +
-      item.ka + " kA | " + item.tensao + " V";
+      resumoCapacidades;
 
     const editar = document.createElement("button");
     editar.textContent = "Editar";
@@ -892,6 +906,7 @@ function mostrarDisjuntoresFabricantes() {
     lista.appendChild(bloco);
   });
 }
+
 function excluirDisjuntorFabricante(indice) {
   if (!confirm("Deseja realmente excluir este disjuntor?")) {
     return;
