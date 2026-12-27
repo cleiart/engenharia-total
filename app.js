@@ -396,32 +396,48 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
 disjuntorTexto =
   "\nDisjuntor escolhido: " + disjuntor + " A" +
   "\nCurva de disparo: " + curvaDisjuntor;
+
 if (resultadoInterrupcao.length === 0) {
   disjuntorTexto +=
     "\nCapacidade de interrupção: NÃO VERIFICADA - nenhum modelo compatível cadastrado.";
-} else {
-  resultadoInterrupcao.forEach(item => {
-    disjuntorTexto +=
-      "\nFabricante: " + item.marca +
-      " | Modelo: " + item.modelo +
-      " | Capacidade: " + item.capacidadeKA + " kA" +
-      " | Classificação: " + item.tipoKa;
 
-    if (curtoCircuitoPresumido === null) {
-  disjuntorTexto +=
-    "\nVerificação de kA: PENDENTE - informe a corrente de curto-circuito presumida para concluir a comparação.";
-} else if (!item.tipoCompativel) {
-  disjuntorTexto +=
-    "\nVerificação de kA: NÃO COMPARADA AUTOMATICAMENTE - requer análise técnica.";
 } else {
-  disjuntorTexto +=
-    "\nVerificação numérica de kA: " +
-    (item.atende
-      ? "ATENDE À COMPARAÇÃO"
-      : "NÃO ATENDE À COMPARAÇÃO");
-    }
-  });
+  const modelosComTensao = resultadoInterrupcao.filter(
+    item => item.tensaoCompativel
+  );
+
+  if (modelosComTensao.length === 0) {
+    disjuntorTexto +=
+      "\nCapacidade de interrupção: NÃO VERIFICADA - nenhum modelo possui capacidade cadastrada para " +
+      tensao + " V.";
+
+  } else {
+    modelosComTensao.forEach(item => {
+      disjuntorTexto +=
+        "\nFabricante: " + item.marca +
+        " | Modelo: " + item.modelo +
+        " | Capacidade: " + item.capacidadeKA + " kA" +
+        " | Classificação: " + item.tipoKa;
+
+      if (curtoCircuitoPresumido === null) {
+        disjuntorTexto +=
+          "\nVerificação de kA: PENDENTE - informe a corrente de curto-circuito presumida.";
+
+      } else if (!item.tipoCompativel) {
+        disjuntorTexto +=
+          "\nVerificação de kA: NÃO COMPARADA AUTOMATICAMENTE - requer análise técnica.";
+
+      } else {
+        disjuntorTexto +=
+          "\nVerificação numérica de kA: " +
+          (item.atende
+            ? "ATENDE À COMPARAÇÃO"
+            : "NÃO ATENDE À COMPARAÇÃO");
+      }
+    });
+  }
 }
+
   if (disjuntor < corrente) {
     disjuntorTexto +=
       "\nATENÇÃO: disjuntor abaixo da corrente calculada.";
