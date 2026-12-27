@@ -302,9 +302,14 @@ const curvaDisjuntor = document.getElementById(
   "curvaDisjuntorManual"
 ).value;
 
-const curtoCircuitoPresumido = Number(
-  document.getElementById("curtoCircuitoPresumido").value
-);
+const textoCurtoCircuito = document
+  .getElementById("curtoCircuitoPresumido")
+  .value.trim();
+
+const curtoCircuitoPresumido =
+  textoCurtoCircuito === ""
+    ? null
+    : Number(textoCurtoCircuito);
 
 // A corrente de curto-circuito será obtida
 // futuramente pelo cálculo automático.
