@@ -759,20 +759,52 @@ function salvarDisjuntorFabricante() {
   const polos = Number(document.getElementById("polosFabricante").value);
   const corrente = Number(document.getElementById("correnteFabricante").value);
   const curva = document.getElementById("curvaFabricante").value;
-  const ka = Number(document.getElementById("kaFabricante").value);
-  const tipoKa = document.getElementById("tipoKaFabricante").value;
-  const tensao = document.getElementById("tensaoFabricante").value.trim();
   const referencia = document.getElementById("referenciaFabricante").value.trim();
 
-  if (!marca || !modelo || !referencia ||
-    corrente <= 0 || ka <= 0 || !tensao) {
-  alert("Preencha todos os campos com dados válidos.");
-  return;
+  const textoCapacidades = document
+    .getElementById("capacidadesFabricante")
+    .value.trim();
+
+  if (!marca || !modelo || !referencia || corrente <= 0 || !textoCapacidades) {
+    alert("Preencha todos os campos com dados válidos.");
+    return;
+  }
+
+  const linhas = textoCapacidades.split("\n").filter(linha => linha.trim() !== "");
+
+  const capacidades = [];
+
+  for (const linha of linhas) {
+    const partes = linha.split(";").map(parte => parte.trim());
+
+    if (partes.length !== 3) {
+      alert("Formato inválido. Use: tensão; kA; tipo.");
+      return;
+    }
+
+    const tensao = partes[0];
+    const ka = Number(partes[1].replace(",", "."));
+    const tipoKa = partes[2].toUpperCase();
+
+    if (!tensao || !Number.isFinite(ka) || ka <= 0 ||
+        !["ICN", "ICU", "ICS"].includes(tipoKa)) {
+      alert("Verifique os dados da linha: " + linha);
+      return;
+    }
+
+    capacidades.push({
+      tensao,
+      ka,
+      tipoKa: tipoKa === "ICN" ? "Icn" :
+              tipoKa === "ICU" ? "Icu" : "Ics"
+    });
   }
 
   const disjuntores = JSON.parse(
     localStorage.getItem(chaveDisjuntoresFabricantes) || "[]"
   );
+
+  const primeiraCapacidade = capacidades[0];
 
   const novoDisjuntor = {
     marca,
@@ -780,9 +812,13 @@ function salvarDisjuntorFabricante() {
     polos,
     corrente,
     curva,
-    ka,
-tipoKa,
-tensao,
+    capacidades,
+
+    // Mantém compatibilidade temporária com registros antigos.
+    ka: primeiraCapacidade.ka,
+    tipoKa: primeiraCapacidade.tipoKa,
+    tensao: primeiraCapacidade.tensao,
+
     referencia,
     dataCadastro: new Date().toISOString()
   };
@@ -802,14 +838,13 @@ tensao,
   document.getElementById("marcaDisjuntor").value = "";
   document.getElementById("modeloDisjuntor").value = "";
   document.getElementById("correnteFabricante").value = "";
-  document.getElementById("kaFabricante").value = "";
-  document.getElementById("tipoKaFabricante").value = "Icn";
-  document.getElementById("tensaoFabricante").value = "";
+  document.getElementById("capacidadesFabricante").value = "";
   document.getElementById("referenciaFabricante").value = "";
 
   mostrarDisjuntoresFabricantes();
   alert("Disjuntor salvo com sucesso!");
 }
+
 
     
 
