@@ -427,20 +427,19 @@ Selecione consultar para visualizar as informações.
     <option value="D">D</option>
   </select>
 
-  <label>Capacidade de interrupção (kA)</label>
-  <input type="number" id="kaFabricante" step="0.1" placeholder="Ex.: 6">
-<label>Tipo de capacidade de interrupção</label>
-<select id="tipoKaFabricante">
-  <option value="Icn">Icn</option>
-  <option value="Icu">Icu</option>
-  <option value="Ics">Ics</option>
-</select>
-  <label>Tensão nominal (V)</label>
-<input
-  type="text"
-  id="tensaoFabricante"
-  placeholder="Ex.: 240/415"
->
+
+<label>Capacidades de interrupção por tensão</label>
+<textarea
+  id="capacidadesFabricante"
+  rows="4"
+  placeholder="Ex.: 240/415;3;Icn&#10;220;4.5;Icn"
+></textarea>
+<small>
+  
+  Uma condição por linha: tensão; capacidade em kA; tipo (Icn, Icu ou Ics).
+  Preencha somente valores confirmados na documentação do fabricante.
+</small>
+   
   <label>Referência da ficha técnica</label>
   <input type="text" id="referenciaFabricante" placeholder="Código ou link da documentação">
 
