@@ -325,6 +325,7 @@ const disjuntoresCompativeis = fabricantesCadastrados.filter(item =>
   Number(item.polos) === Number(polosDisjuntor)
 );
 const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
+const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
   const capacidades = item.capacidades || [{
     tensao: item.tensao || "",
     ka: item.ka,
