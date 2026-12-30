@@ -977,7 +977,9 @@ function mostrarDisjuntoresFabricantes() {
       capacidade.ka + " kA (" +
       capacidade.tipoKa + ")"
     ).join(" | ");
-
+const resumoTensoesUtilizacao = (item.tensoesUtilizacao || [])
+  .map(tensao => tensao + " V")
+  .join("; ");
     const dados = document.createElement("p");
 
     dados.textContent =
