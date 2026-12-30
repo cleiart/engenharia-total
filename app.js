@@ -881,6 +881,22 @@ if (
     });
   }
 
+   }
+
+  const tensoesUtilizacao = textoTensoesUtilizacao === ""
+    ? []
+    : textoTensoesUtilizacao.split(";").map(tensao => Number(tensao.trim().replace(",", ".")));
+
+  if (
+    tensoesUtilizacao.some(tensao =>
+      !Number.isFinite(tensao) || tensao <= 0
+    ) ||
+    new Set(tensoesUtilizacao).size !== tensoesUtilizacao.length
+  ) {
+    alert("Informe tensões válidas, positivas e sem repetição.");
+    return;
+  }
+
   const disjuntores = JSON.parse(
     localStorage.getItem(chaveDisjuntoresFabricantes) || "[]"
   );
