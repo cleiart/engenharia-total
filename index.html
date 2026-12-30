@@ -435,7 +435,11 @@ Selecione consultar para visualizar as informações.
   placeholder="Ex.: 240;3;Icn&#10;415;3;Icn&#10;220;4.5;Icn"
 ></textarea>
 <small>
- <label>Tensões de utilização autorizadas (V)</label>
+  Uma condição por linha: tensão; capacidade em kA; tipo (Icn, Icu ou Ics).
+  Preencha somente valores confirmados na documentação do fabricante.
+</small>
+
+<label>Tensões de utilização autorizadas (V)</label>
 <input
   type="text"
   id="tensoesUtilizacaoFabricante"
@@ -444,10 +448,7 @@ Selecione consultar para visualizar as informações.
 <small>
   Informe somente tensões de utilização autorizadas
   na documentação técnica do fabricante.
-</small> 
-  Uma condição por linha: tensão; capacidade em kA; tipo (Icn, Icu ou Ics).
-  Preencha somente valores confirmados na documentação do fabricante.
-</small>
+</small>  
    
   <label>Referência da ficha técnica</label>
   <input type="text" id="referenciaFabricante" placeholder="Código ou link da documentação">
