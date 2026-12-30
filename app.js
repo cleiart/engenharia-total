@@ -982,11 +982,13 @@ const resumoTensoesUtilizacao = (item.tensoesUtilizacao || [])
   .join("; ");
     const dados = document.createElement("p");
 
-    dados.textContent =
-      item.marca + " | " + item.modelo + " | " +
-      item.polos + " polos | " + item.corrente +
-      " A | Curva " + item.curva + " | " +
-      resumoCapacidades;
+dados.textContent =
+  item.marca + " | " + item.modelo + " | " +
+  item.polos + " polos | " + item.corrente +
+  " A | Curva " + item.curva + " | " +
+  resumoCapacidades +
+  " | Tensões autorizadas: " +
+  (resumoTensoesUtilizacao || "Não informadas");  
 
     const editar = document.createElement("button");
     editar.textContent = "Editar";
