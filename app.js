@@ -910,7 +910,7 @@ if (
     corrente,
     curva,
     capacidades,
-
+    tensoesUtilizacao,
     // Mantém compatibilidade temporária com registros antigos.
     ka: primeiraCapacidade.ka,
     tipoKa: primeiraCapacidade.tipoKa,
@@ -935,7 +935,8 @@ if (
   document.getElementById("marcaDisjuntor").value = "";
   document.getElementById("modeloDisjuntor").value = "";
   document.getElementById("correnteFabricante").value = "";
-  document.getElementById("capacidadesFabricante").value = "";
+  document.getElementById("capacidadesFabricante").value = ""; 
+  document.getElementById("tensoesUtilizacaoFabricante").value = "";
   document.getElementById("referenciaFabricante").value = "";
 
   mostrarDisjuntoresFabricantes();
