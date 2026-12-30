@@ -836,7 +836,9 @@ function salvarDisjuntorFabricante() {
   const corrente = Number(document.getElementById("correnteFabricante").value);
   const curva = document.getElementById("curvaFabricante").value;
   const referencia = document.getElementById("referenciaFabricante").value.trim();
-
+const textoTensoesUtilizacao = document
+  .getElementById("tensoesUtilizacaoFabricante")
+  .value.trim();
   const textoCapacidades = document
     .getElementById("capacidadesFabricante")
     .value.trim();
