@@ -366,6 +366,7 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
   };
 });
 
+
   if (!secoes.includes(secao)) {
     resultado.textContent = "Selecione uma seção válida.";
     return;
