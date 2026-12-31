@@ -881,7 +881,6 @@ if (
     });
   }
 
-   }
 
   const tensoesUtilizacao = textoTensoesUtilizacao === ""
     ? []
