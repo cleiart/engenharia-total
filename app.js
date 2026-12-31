@@ -332,6 +332,12 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
     tipoKa: item.tipoKa || "Icn"
   }];
 
+  const tensoesUtilizacao = item.tensoesUtilizacao || [];
+
+  const tensaoUtilizacaoCompativel = tensoesUtilizacao.some(
+    tensaoAutorizada => Number(tensaoAutorizada) === tensao
+  );
+
   const capacidadeEncontrada = capacidades.find(capacidade =>
     Number(String(capacidade.tensao).trim()) === tensao
   );
@@ -344,15 +350,19 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
       tipoKa: null,
       tipoCompativel: false,
       atende: false,
-      tensaoCompativel: false
+      tensaoCompativel: false,
+      tensaoUtilizacaoCompativel
     };
   }
 
   const tipoCompativel = capacidadeEncontrada.tipoKa === "Icn";
 
+  const tensaoCompativel = tensaoUtilizacaoCompativel;
+
   const atende =
     curtoCircuitoPresumido !== null &&
     tipoCompativel &&
+    tensaoCompativel &&
     Number(capacidadeEncontrada.ka) >= curtoCircuitoPresumido;
 
   return {
@@ -362,7 +372,8 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
     tipoKa: capacidadeEncontrada.tipoKa,
     tipoCompativel,
     atende,
-    tensaoCompativel: true
+    tensaoCompativel,
+    tensaoUtilizacaoCompativel
   };
 });
 
