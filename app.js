@@ -1057,7 +1057,8 @@ function editarDisjuntorFabricante(indice) {
       capacidade.ka + ";" +
       capacidade.tipoKa
     ).join("\n");
-
+document.getElementById("tensoesUtilizacaoFabricante").value =
+  (item.tensoesUtilizacao || []).join(";");
   document.getElementById("referenciaFabricante").value =
     item.referencia || "";
 
