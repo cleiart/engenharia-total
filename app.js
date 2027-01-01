@@ -334,14 +334,18 @@ const resultadoInterrupcao = disjuntoresCompativeis.map(item => {
 
   const tensoesUtilizacao = item.tensoesUtilizacao || [];
 
-  const tensaoUtilizacaoCompativel = tensoesUtilizacao.some(
-    tensaoAutorizada => Number(tensaoAutorizada) === tensao
-  );
+ const tensaoReferenciaDisjuntor = ({
+  220: 230,
+  380: 400
+})[tensao] ?? tensao;
 
-  const capacidadeEncontrada = capacidades.find(capacidade =>
-    Number(String(capacidade.tensao).trim()) === tensao
-  );
+const tensaoUtilizacaoCompativel = tensoesUtilizacao.some(
+  tensaoAutorizada => Number(tensaoAutorizada) === tensaoReferenciaDisjuntor
+);
 
+const capacidadeEncontrada = capacidades.find(capacidade =>
+  Number(String(capacidade.tensao).trim()) === tensaoReferenciaDisjuntor
+);
   if (!capacidadeEncontrada) {
     return {
       marca: item.marca,
