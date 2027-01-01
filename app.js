@@ -410,21 +410,24 @@ if (resultadoInterrupcao.length === 0) {
     "\nCapacidade de interrupção: NÃO VERIFICADA - nenhum modelo compatível cadastrado.";
 
 } else {
-  const modelosComTensao = resultadoInterrupcao.filter(
-    item => item.tensaoCompativel
-  );
-
-  if (modelosComTensao.length === 0) {
+  resultadoInterrupcao.forEach(item => {
     disjuntorTexto +=
-      "\nCapacidade de interrupção: NÃO VERIFICADA - nenhum modelo possui capacidade cadastrada para " +
-      tensao + " V.";
+      "\nFabricante: " + item.marca +
+      " | Modelo: " + item.modelo;
 
-  } else {
-    modelosComTensao.forEach(item => {
+    if (!item.tensaoUtilizacaoCompativel) {
       disjuntorTexto +=
-        "\nFabricante: " + item.marca +
-        " | Modelo: " + item.modelo +
-        " | Capacidade: " + item.capacidadeKA + " kA" +
+        "\nTensão de utilização: NÃO CONFIRMADA - " +
+        tensao + " V não consta entre as tensões autorizadas.";
+
+    } else if (item.capacidadeKA === null) {
+      disjuntorTexto +=
+        "\nCapacidade de interrupção: NÃO VERIFICADA - não há capacidade kA cadastrada para " +
+        tensao + " V.";
+
+    } else {
+      disjuntorTexto +=
+        "\nCapacidade: " + item.capacidadeKA + " kA" +
         " | Classificação: " + item.tipoKa;
 
       if (curtoCircuitoPresumido === null) {
@@ -442,8 +445,8 @@ if (resultadoInterrupcao.length === 0) {
             ? "ATENDE À COMPARAÇÃO"
             : "NÃO ATENDE À COMPARAÇÃO");
       }
-    });
-  }
+    }
+  });
 }
 
   if (disjuntor < corrente) {
